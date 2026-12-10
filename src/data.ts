@@ -35,11 +35,15 @@ function shuffle<T>(list: T[]): T[] {
   return a;
 }
 
-/** How often each level shows up for the chosen spice. Hotter settings still mix in milder cards. */
+/**
+ * How often each level shows up for the chosen spice.
+ * Hotter settings also deal the milder cards (with their smaller sips):
+ * Spicy = spicy + mild, Unhinged = unhinged + spicy + mild.
+ */
 const MIX: Record<Spice, [Spice, number][]> = {
   mild: [['mild', 1]],
-  spicy: [['spicy', 0.7], ['mild', 0.3]],
-  unhinged: [['unhinged', 0.6], ['spicy', 0.25], ['mild', 0.15]],
+  spicy: [['spicy', 0.6], ['mild', 0.4]],
+  unhinged: [['unhinged', 0.5], ['spicy', 0.3], ['mild', 0.2]],
 };
 
 /** A shuffled pile per game and level: no card repeats until its pile runs out. */

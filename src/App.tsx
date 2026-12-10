@@ -6,6 +6,8 @@ import { Leaderboard } from './screens/Leaderboard';
 import { Pass } from './screens/Pass';
 import { PickGame } from './screens/PickGame';
 import { Players } from './screens/Players';
+import { Selfie } from './screens/Selfie';
+import { Doodle } from './screens/Doodle';
 import { Start } from './screens/Start';
 import { TruthOrDare } from './screens/TruthOrDare';
 
@@ -13,6 +15,8 @@ import { TruthOrDare } from './screens/TruthOrDare';
 const THEME: Record<Screen, string> = {
   start: '#F9B8D6',
   players: '#F9B8D6',
+  selfie: '#F9B8D6',
+  doodle: '#FFC93C',
   pick: '#F9B8D6',
   pass: '#FF5A1F',
   tod: '#F9B8D6',
@@ -41,6 +45,12 @@ export default function App() {
       break;
     case 'players':
       node = <Players players={players} dispatch={dispatch} />;
+      break;
+    case 'selfie':
+      node = <Selfie players={players} step={state.setup.step} dispatch={dispatch} />;
+      break;
+    case 'doodle':
+      node = <Doodle players={players} step={state.setup.step} targets={state.setup.targets} dispatch={dispatch} />;
       break;
     case 'pick':
       node = <PickGame spice={state.spice} dispatch={dispatch} />;

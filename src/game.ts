@@ -1,6 +1,6 @@
 import { resetDecks, type Spice } from './data';
 
-export type Screen = 'start' | 'players' | 'pick' | 'pass' | 'tod' | 'board' | 'over';
+export type Screen = 'start' | 'players' | 'selfie' | 'doodle' | 'pick' | 'pass' | 'tod' | 'board' | 'over';
 export type GameId = 'tod';
 
 export interface Player {
@@ -9,6 +9,10 @@ export interface Player {
   face: number;
   score: number;
   sips: number;
+  /** The selfie (or the raccoon if they skipped). Stays on this device, in memory only. */
+  photo?: string;
+  /** The selfie after a friend drew on it: this is the avatar for the whole game. */
+  avatar?: string;
 }
 
 export interface RoundResult {
@@ -28,6 +32,8 @@ export interface State {
   /** Scores before the last round, to animate the leaderboard from. */
   before: Record<string, number>;
   last: RoundResult | null;
+  /** Selfie and doodle steps: whose turn it is, and whose face each player draws on. */
+  setup: { step: number; targets: number[] };
 }
 
 export type Action =
@@ -39,7 +45,11 @@ export type Action =
   | { type: 'startGame'; game: GameId }
   | { type: 'result'; outcome: 'did' | 'drank'; sips: number }
   | { type: 'nextRound' }
-  | { type: 'endGame' };
+  | { type: 'endGame' }
+  | { type: 'startSetup' }
+  | { type: 'selfie'; photo: string }
+  | { type: 'selfieBack' }
+  | { type: 'doodle'; avatar: string };
 
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 10;
@@ -94,7 +104,21 @@ export function initialState(): State {
     game: null,
     before: {},
     last: null,
+    setup: { step: 0, targets: [] },
   };
+}
+
+/** Everyone gets someone else's face: shuffle until nobody has their own. */
+function friendsFor(n: number): number[] {
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let tries = 0; tries < 100; tries++) {
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (order.every((t, i) => t !== i)) return order;
+  }
+  return order.map((_, i) => (i + 1) % n);
 }
 
 export function ranking(players: Player[], scoreOf: (p: Player) => number = (p) => p.score): Player[] {
@@ -166,5 +190,27 @@ export function reducer(state: State, action: Action): State {
 
     case 'endGame':
       return { ...state, screen: 'over' };
+
+    case 'startSetup':
+      return { ...state, screen: 'selfie', setup: { step: 0, targets: [] } };
+
+    case 'selfie': {
+      const { step } = state.setup;
+      const players = state.players.map((p, i) => (i === step ? { ...p, photo: action.photo, avatar: undefined } : p));
+      if (step + 1 < players.length) return { ...state, players, setup: { step: step + 1, targets: [] } };
+      return { ...state, players, screen: 'doodle', setup: { step: 0, targets: friendsFor(players.length) } };
+    }
+
+    case 'selfieBack':
+      if (state.setup.step === 0) return { ...state, screen: 'players' };
+      return { ...state, setup: { step: state.setup.step - 1, targets: [] } };
+
+    case 'doodle': {
+      const { step, targets } = state.setup;
+      const target = targets[step];
+      const players = state.players.map((p, i) => (i === target ? { ...p, avatar: action.avatar } : p));
+      if (step + 1 < players.length) return { ...state, players, setup: { step: step + 1, targets } };
+      return { ...state, players, screen: 'pick', setup: { step: 0, targets: [] } };
+    }
   }
 }

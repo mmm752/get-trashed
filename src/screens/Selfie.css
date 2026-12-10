@@ -1,0 +1,98 @@
+.dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: 70%; }
+.dots span { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); transition: width 0.4s var(--spring), background 0.2s; }
+.dots span.done { background: var(--ink); }
+.dots span.now { width: 28px; border-radius: 99px; background: var(--orange); }
+
+.selfie-title {
+  font-size: min(44px, 11vw);
+  line-height: 1;
+  overflow-wrap: anywhere;
+  animation: sticker-in 0.45s var(--spring) both;
+}
+
+.viewfinder {
+  position: relative;
+  flex: 0 1 420px;
+  min-height: 220px;
+  border-radius: 32px;
+  background: #4a2a50;
+  border: 4px solid var(--ink);
+  overflow: hidden;
+  transform: rotate(1deg);
+}
+.viewfinder video, .viewfinder .frozen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+.viewfinder .guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.viewfinder .tiara { position: absolute; top: 9%; left: 50%; margin-left: -45px; transform: rotate(-8deg); pointer-events: none; }
+.live {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cream);
+}
+.live i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); animation: blinkrec 1.2s infinite; }
+@keyframes blinkrec { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+.no-camera {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font-size: 17px;
+  font-weight: 700;
+  padding: 24px;
+  text-align: center;
+}
+.no-camera img { width: 96px; height: 96px; object-fit: contain; }
+
+.frozen { z-index: 2; animation: snap 0.75s ease-out both; }
+.flash { position: absolute; inset: 0; z-index: 3; background: #fff; animation: flash 0.45s ease-out both; pointer-events: none; }
+@keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+@keyframes snap { 0% { transform: scale(1.04); } 40% { transform: scale(1) rotate(-2deg); } 100% { transform: scale(0.96) rotate(-3deg); } }
+
+.shutter-row { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 6px; }
+.round-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+.round-btn:disabled { opacity: 0.4; }
+.raccoon-btn { background: #fff; }
+.raccoon-btn img { width: 100%; height: 100%; object-fit: cover; }
+.shutter {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 5px solid var(--ink);
+  box-shadow: 0 0 0 5px var(--cream), 0 0 0 9px var(--ink);
+  padding: 0;
+  transition: transform 0.45s var(--spring);
+  touch-action: manipulation;
+}
+.shutter:active { transform: scale(0.84); transition-duration: 0.07s; }

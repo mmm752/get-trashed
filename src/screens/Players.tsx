@@ -40,7 +40,7 @@ export function Players({ players, dispatch }: { players: Player[]; dispatch: (a
         <h1 className="display" style={{ fontSize: 40, lineHeight: 1.05, transform: 'none' }}>
           Who's here?
         </h1>
-        <p style={{ margin: '8px 0 0', fontSize: 16, lineHeight: 1.4 }}>Three to ten. Choose wisely.</p>
+        <p style={{ margin: '8px 0 0', fontSize: 16, lineHeight: 1.4 }}>Snap a selfie. Someone else gets to ruin it.</p>
       </div>
 
       {!full && (
@@ -88,10 +88,29 @@ export function Players({ players, dispatch }: { players: Player[]; dispatch: (a
         )}
       </div>
 
+      {ready && (
+        <div className="next-tip">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFC93C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z" />
+            <path d="M13 7 L17 11" />
+          </svg>
+          <p>
+            Next: you get a random friend's face and <b>30 seconds</b> to fix it.
+          </p>
+        </div>
+      )}
+
       {ready ? (
-        <button className="btn btn-orange" onClick={() => dispatch({ type: 'go', screen: 'pick' })}>
-          That's everyone
-        </button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <button className="btn btn-orange" onClick={() => dispatch({ type: 'startSetup' })}>
+            Start doodling
+          </button>
+          {players.every((p) => p.avatar) && (
+            <button className="keep-faces" onClick={() => dispatch({ type: 'go', screen: 'pick' })}>
+              Keep these faces
+            </button>
+          )}
+        </div>
       ) : (
         <button className="btn btn-ghost" disabled>
           {MIN_PLAYERS - players.length} more

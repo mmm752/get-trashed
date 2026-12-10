@@ -53,7 +53,11 @@ export function Face({ face }: { face: number }) {
 export function Avatar({ player, size, border, style }: { player: Player; size: number; border?: string; style?: CSSProperties }) {
   return (
     <span className="avatar" style={{ width: size, height: size, borderColor: border, ...style }}>
-      <Face face={player.face} />
+      {player.avatar || player.photo ? (
+        <img src={player.avatar ?? player.photo} alt="" draggable={false} />
+      ) : (
+        <Face face={player.face} />
+      )}
     </span>
   );
 }
