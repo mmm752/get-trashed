@@ -1,0 +1,86 @@
+.tod-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.timer {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+.timer.running { background: conic-gradient(var(--orange) var(--p), var(--cream) 0); }
+.timer span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timer.hurry { animation: tick 1s ease-in-out infinite; }
+.timer.up { background: var(--orange); animation: shake 0.45s ease-in-out 2; }
+@keyframes tick { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } }
+
+.tod-seg { height: 52px; font-family: var(--display); font-size: 22px; }
+
+.tod-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 8px 0 var(--ink);
+  transform: rotate(-1.5deg);
+  min-height: 0;
+  overflow-y: auto;
+}
+.tod-card.truth { background: var(--sky); animation: deal-left 0.55s cubic-bezier(0.2, 0.9, 0.35, 1.1) both; }
+.tod-card.dare { background: var(--orange); animation: deal-right 0.55s cubic-bezier(0.2, 0.9, 0.35, 1.1) both; }
+.tod-card.empty {
+  min-height: 170px;
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 30px;
+  opacity: 0.6;
+}
+.tod-kind {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.tod-text { margin: 0; font-size: clamp(20px, 3.3dvh, 27px); font-weight: 800; line-height: 1.2; }
+
+/* thrown onto the table from the side that was picked, lands crooked */
+@keyframes deal-left {
+  0% { transform: translate(-130%, 40px) rotate(-25deg); opacity: 0; }
+  70% { transform: translate(6px, -4px) rotate(1deg); opacity: 1; }
+  100% { transform: rotate(-1.5deg); }
+}
+@keyframes deal-right {
+  0% { transform: translate(130%, 40px) rotate(25deg); opacity: 0; }
+  70% { transform: translate(-6px, -4px) rotate(-3deg); opacity: 1; }
+  100% { transform: rotate(-1.5deg); }
+}
+
+.tod-raccoon { width: 72px; height: 72px; object-fit: contain; margin-top: -6px; }
+.tod-raccoon.wobble { animation: wiggle 0.6s ease-out; }
+
+.tod-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tod-actions .btn { font-size: 20px; padding: 18px 8px; }
+.tod-actions .btn:disabled { opacity: 0.35; box-shadow: 0 6px 0 rgba(43, 16, 48, 0.4); }

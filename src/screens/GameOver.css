@@ -1,0 +1,64 @@
+.over { background: var(--mustard); }
+.over .confetti.rain i { width: 8px; height: 13px; }
+
+.over-head { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 8px; }
+.over-title { font-size: min(52px, 6.4dvh); line-height: 0.95; color: var(--cream); }
+.over-raccoon { width: 150px; height: 116px; object-fit: contain; animation: sticker-in 0.5s 0.3s var(--spring) both; }
+
+.podium {
+  --max: min(150px, 18dvh);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  margin-top: 4px;
+}
+.podium-spot { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.podium-name { font-size: 16px; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-bar {
+  width: 100%;
+  height: max(66px, calc(var(--max) * var(--h)));
+  border: 3px solid var(--ink);
+  border-radius: 16px 16px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+  font-family: var(--display);
+  line-height: 1;
+  transform-origin: bottom;
+  animation: rise 0.6s ease-out both;
+}
+.podium-score { margin-top: 4px; font-family: var(--body); font-size: 13px; font-weight: 800; }
+@keyframes rise { 0% { transform: scaleY(0); } 70% { transform: scaleY(1.08); } 100% { transform: scaleY(1); } }
+
+.punish {
+  position: relative;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 26px;
+  padding: 20px;
+  transform: rotate(-1.5deg);
+  margin-top: 6px;
+  animation: punish-in 0.55s 1s cubic-bezier(0.2, 0.9, 0.35, 1.1) both;
+}
+.punish-head { font-family: var(--display); font-size: 24px; color: var(--hot); }
+.punish p { margin: 10px 0 0; font-size: 18px; font-weight: 700; line-height: 1.35; padding-right: 70px; }
+.punish img { position: absolute; right: -12px; bottom: -18px; width: 88px; height: 89px; object-fit: contain; }
+@keyframes punish-in {
+  0% { transform: translate(110%, 30px) rotate(20deg); opacity: 0; }
+  70% { transform: translate(-6px, -3px) rotate(-3deg); opacity: 1; }
+  100% { transform: rotate(-1.5deg); }
+}
+
+.over-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.over-actions .btn { font-size: 20px; padding: 18px 6px; }
+
+@media (max-height: 780px) {
+  .over { gap: 12px; }
+  .over-raccoon { width: 120px; height: 92px; }
+  .podium { --max: 110px; }
+  .punish { padding: 16px 18px; }
+  .punish p { font-size: 16px; margin-top: 6px; }
+  .punish img { width: 72px; height: 73px; }
+}

@@ -6,3 +6,26 @@ A party game app: one phone passed around the table, a deadpan drunk raccoon, an
 - `content/cards.json` — every card in the game
 - `design/screens/` — screen designs (reference)
 - `assets/` — the raccoon and the trolley characters
+
+## The app
+
+Stage 1 is playable: start screen, players, pick a game (Truth or Dare for now) with the spice level, pass the phone, Truth or Dare with sips, points and a 30-second timer, leaderboard after every round, game over with a podium and a punishment for last place.
+
+- `src/` — the app (React + TypeScript, plain CSS). One file per screen in `src/screens/`.
+- `content/cards.json` — the app reads every card from here, including the last-place `punishments`.
+- `public/icons/` — home-screen icons made from `assets/mascot/logo.png`.
+
+### Run it on a computer
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the address it prints. Phones on the same Wi-Fi can open the "Network" address it prints.
+
+### Put it online
+
+`.github/workflows/pages.yml` publishes the app to GitHub Pages after every push to `main`. One-time setup: make the repository public (GitHub Pages on a private repository needs a paid plan), then Settings → Pages → Source: **GitHub Actions**. The address will be `https://mmm752.github.io/get-trashed/`.
+
+On the phone, open that address, then add it to the home screen (iPhone: Share → Add to Home Screen; Android: menu → Install app). After the first visit it works with no internet.

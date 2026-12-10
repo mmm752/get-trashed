@@ -1,0 +1,170 @@
+import { resetDecks, type Spice } from './data';
+
+export type Screen = 'start' | 'players' | 'pick' | 'pass' | 'tod' | 'board' | 'over';
+export type GameId = 'tod';
+
+export interface Player {
+  id: string;
+  name: string;
+  face: number;
+  score: number;
+  sips: number;
+}
+
+export interface RoundResult {
+  playerId: string;
+  outcome: 'did' | 'drank';
+  sips: number;
+}
+
+export interface State {
+  screen: Screen;
+  players: Player[];
+  rounds: number;
+  round: number;
+  turn: number;
+  spice: Spice;
+  game: GameId | null;
+  /** Scores before the last round, to animate the leaderboard from. */
+  before: Record<string, number>;
+  last: RoundResult | null;
+}
+
+export type Action =
+  | { type: 'go'; screen: Screen }
+  | { type: 'addPlayer'; name: string }
+  | { type: 'removePlayer'; id: string }
+  | { type: 'setRounds'; rounds: number }
+  | { type: 'setSpice'; spice: Spice }
+  | { type: 'startGame'; game: GameId }
+  | { type: 'result'; outcome: 'did' | 'drank'; sips: number }
+  | { type: 'nextRound' }
+  | { type: 'endGame' };
+
+export const MIN_PLAYERS = 3;
+export const MAX_PLAYERS = 10;
+export const FACE_COUNT = 10;
+
+const STORE_KEY = 'get-trashed:v1';
+
+interface Saved {
+  names?: string[];
+  rounds?: number;
+  spice?: Spice;
+}
+
+function load(): Saved {
+  try {
+    return JSON.parse(localStorage.getItem(STORE_KEY) ?? '{}') as Saved;
+  } catch {
+    return {};
+  }
+}
+
+export function save(state: State) {
+  try {
+    const data: Saved = { names: state.players.map((p) => p.name), rounds: state.rounds, spice: state.spice };
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  } catch {
+    /* private mode: fine, nothing saved */
+  }
+}
+
+let idSeq = 0;
+function newPlayer(name: string, taken: number[]): Player {
+  let face = 0;
+  while (taken.includes(face) && face < FACE_COUNT - 1) face++;
+  return { id: `p${Date.now().toString(36)}${idSeq++}`, name, face, score: 0, sips: 0 };
+}
+
+export function initialState(): State {
+  const saved = load();
+  const players: Player[] = [];
+  for (const name of saved.names ?? []) {
+    if (players.length >= MAX_PLAYERS) break;
+    players.push(newPlayer(name, players.map((p) => p.face)));
+  }
+  return {
+    screen: 'start',
+    players,
+    rounds: saved.rounds ?? 20,
+    round: 1,
+    turn: 0,
+    spice: saved.spice ?? 'spicy',
+    game: null,
+    before: {},
+    last: null,
+  };
+}
+
+export function ranking(players: Player[], scoreOf: (p: Player) => number = (p) => p.score): Player[] {
+  // Most points first; on a tie, whoever drank less is ahead.
+  return [...players].sort((a, b) => scoreOf(b) - scoreOf(a) || a.sips - b.sips || a.name.localeCompare(b.name));
+}
+
+export function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case 'go':
+      return { ...state, screen: action.screen };
+
+    case 'addPlayer': {
+      const name = action.name.trim().slice(0, 14);
+      if (!name || state.players.length >= MAX_PLAYERS) return state;
+      if (state.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return state;
+      return { ...state, players: [...state.players, newPlayer(name, state.players.map((p) => p.face))] };
+    }
+
+    case 'removePlayer':
+      return { ...state, players: state.players.filter((p) => p.id !== action.id) };
+
+    case 'setRounds':
+      return { ...state, rounds: action.rounds };
+
+    case 'setSpice':
+      return { ...state, spice: action.spice };
+
+    case 'startGame':
+      resetDecks();
+      return {
+        ...state,
+        game: action.game,
+        round: 1,
+        turn: Math.floor(Math.random() * state.players.length),
+        players: state.players.map((p) => ({ ...p, score: 0, sips: 0 })),
+        before: {},
+        last: null,
+        screen: 'pass',
+      };
+
+    case 'result': {
+      const current = state.players[state.turn];
+      const before = Object.fromEntries(state.players.map((p) => [p.id, p.score]));
+      const players = state.players.map((p) =>
+        p.id !== current.id
+          ? p
+          : action.outcome === 'did'
+            ? { ...p, score: p.score + 1 }
+            : { ...p, sips: p.sips + action.sips },
+      );
+      return {
+        ...state,
+        players,
+        before,
+        last: { playerId: current.id, outcome: action.outcome, sips: action.sips },
+        screen: 'board',
+      };
+    }
+
+    case 'nextRound':
+      if (state.round >= state.rounds) return { ...state, screen: 'over' };
+      return {
+        ...state,
+        round: state.round + 1,
+        turn: (state.turn + 1) % state.players.length,
+        screen: 'pass',
+      };
+
+    case 'endGame':
+      return { ...state, screen: 'over' };
+  }
+}
