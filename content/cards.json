@@ -1,0 +1,3078 @@
+{
+ "_about": "All cards for Get Trashed. level: mild | spicy | unhinged. sips: how many sips a refusal or wrong answer costs. Edit freely.",
+ "truth": [
+  {
+   "text": "Who in this room would you most want to be stranded on a desert island with, and why?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Have you ever stolen anything?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What is your honest first impression of the person sitting to your left?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What is the pettiest reason you ever stopped talking to someone?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's the very first thing that comes to mind when you think about fun childhood memories?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What was the first job you ever wanted to have as a kid?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What is your favorite movie to watch over and over again?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's your biggest fear and why?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's the most adventurous thing you've ever done in your life?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's a bad habit you had that you've been able to overcome? And how did you do it?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's your biggest regret in life?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's your flirting style when you actually like someone?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Of all the personal questions I could ask you, what's one you wouldn't want to answer?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's an activity that you do not find fun at all? Why? (unpopular opinion)",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's the last thing in your phone that you took a screenshot of?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What are your Big Three (moon, sun, and rising) in astrology?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "What's an unpopular opinion you have that you actually feel really strongly about?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Have you ever ghosted on someone?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's your celebrity \"hall pass\" if you were to meet that person while in a relationship?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who in this room would you have the worst time dating, and why?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "What is the most embarrassing thing you have ever done to get a crush's attention?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "What is the biggest lie you have ever told on a first date?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Have you ever taken the blame for something someone else did, or let someone else take the blame for you?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "What is something illegal or rule-breaking you got away with?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Have you ever read someone else's text messages or DMs without permission, and what did you find?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "What is your biggest guilty pleasure that you would never admit to publicly?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "If you had to rank everyone in this room by how likely they are to survive a zombie apocalypse, who goes first and who wins?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who here is most likely to end up on a reality TV show?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "What is an unpopular opinion you have about someone in our wider friend group?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "If you could trade lives with one person in this room for a week, who would it be?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who in this group gives the worst relationship advice?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "If we all got arrested and could only call one person from this group to bail us out, who is picking up and who is ignoring the call?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "If you had to hook up with one person in this room tonight, who would it be?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who in this group do you think is the best kisser, and who do you think is the worst?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who here gives off the strongest bedroom energy?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Which two people in this group would have the best chemistry if they hooked up?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who here is most likely to have a secret wild side nobody knows about?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Which person in this group would you trust to set you up on a blind date?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who in this group would you trust to check a weird mole, rash, or tick in a place you can't see yourself?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "If someone in this room had to pull a tick off your butt right now, who gets the tweezers and who isn't allowed near you?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Have you ever had a crush on someone you definitely shouldn't have?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "What's the most inconvenient crush you've had as an adult?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Have you ever flirted your way into (or out of) a situation?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "What's a relationship rule you've broken—and would you do it again?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Have you ever wanted someone more because they were unavailable?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "What's a red flag you ignored because someone was hot?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Have you ever filmed yourself having sex? (moved here from Dare, it's a truth)",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "If we all got stranded in the woods, who here is getting eaten first and who is surviving on pure feral instinct?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What is the most unhinged thing you have ever done when a hookup went horribly wrong—like a bodily function mid-act or an injury?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What is the grossest thing you have ever accidentally swallowed, eaten, or put in your mouth?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What's the shortest gap you've had between two different people? Did they know?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What is the wildest place you have ever had sex in?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "If you had to eat something off the floor in this room right now for 500 euros, what is the worst thing you would still agree to?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Fuck marry kill.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "If you had to hook up with one, handcuff yourself to one for 24 hours, and block one forever from this room, who is getting each spot?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What's the most orgasms you've had in one day?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Have you ever had sex with someone much older or younger than you?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Pick two people for a threesome and one to sit in the corner giving feedback.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What's the most important lesson you've learned from a mistake?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Have you ever given or received a lap dance?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Assign everyone here a sex toy based purely on personality.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Who would make a terrifyingly good dominatrix?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "We're on a desert island. Who do you eat first, which part,",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "You're selling someone in this room on eBay. Who, what price, and what does the listing say?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "10 million euros, but a snail follows you forever and kills you if it touches you. Deal? What's your plan?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Fingers for toes or toes for fingers?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What's the dumbest thing you believed for way too long?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What would you do in the first hour if you were invisible? Honest answer only.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "What's the most unhinged thing you've done out of pure pettiness?",
+   "level": "unhinged",
+   "sips": 3
+  }
+ ],
+ "dare": [
+  {
+   "text": "Name a famous person/character that looks like each player in the room.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Dump out your purse, backpack, or pockets and do a show and tell of what's inside.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Put five ice cubes in your mouth (you can't chew them, you just have to let them melt—brrr).",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Until next 3 rounds you are a cat - no talking only meow meow.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Until next 3 rounds you can't talk in English.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "You can only speak german for the next 3 rounds.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Lick a bar of soap.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Do karaoke to a song of the group's choosing.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Let the group mix together five of whatever liquids they find in the fridge, then drink it.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Describe the most attractive quality of every person in the room.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Eat a whole lemon slice with a straight face.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Pantomime the details of your last situationship.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Flirt in complete seriousness with the person next to you for the next three rounds.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Bark like a dog until it's your next turn.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Pick a song you'd put on to set a flirty mood.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Recreate your go-to \"I'm interested\" body language move.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Let someone else rewrite your dating app bio (and you have to keep it as-is for the rest of the game).",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Change your WhatsApp profile picture to one the group picks. It stays for 24 hours.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Read the last flirty message you sent out loud, with full dramatic voice acting.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Show the group the photo in your camera roll you'd least like them to see. Or drink 3.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Swap one piece of clothing with the person across from you until the end of the game.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Let the group swipe on your dating app for 60 seconds. Every match stays.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Post \"I have an announcement to make\" on your story. Nothing else. Leave it for an hour.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Send your last situationship \"thinking of you\" and read the reply out loud whenever it comes.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Let the group order you something under €5 online. You have to actually use it.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Let the person on your left post a story from your phone. You can't delete it for an hour.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Talk dirty for 60 seconds using only German vocabulary.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Hold a swallow pose (one leg, arms out, body flat) for a minute. Fall and you drink.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Take a shot in swallow pose. Spill it and you do it again with water, on the other leg.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Limbo under a broom, three rounds, lower each time. Everyone joins.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Arm wrestling: Challenge anyone. The loser drinks and serves the winner for two rounds.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Thumb war tournament: Whole group, knockout. The winner makes up one rule.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Rap battle: 30 seconds each about the other person. The group decides.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Waterfall: You start drinking and everyone joins. Nobody can stop until the person before them stops.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Choose a drinking buddy. Whenever one of you drinks, so does the other, for three rounds.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Ban one word. Anyone who says it drinks, until your next turn.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Flip cup: Two teams, the losers drink.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Hot potato: Pass an egg around to a 60-second timer. Whoever holds it at the end drinks. Whoever drops it cleans up.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Russian roulette: Six identical shots, five water, one vodka. Everyone keeps a straight face and the group guesses who got it.",
+   "level": "unhinged",
+   "sips": 3
+  }
+ ],
+ "wyr": [
+  {
+   "text": "Would you rather live a long, ordinary life or a short, extraordinary one?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather know a painful truth or believe a comforting lie?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather have unlimited knowledge or unlimited creativity?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather be rich but alone or poor but surrounded by close friends?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather conquer your biggest fear or erase your greatest regret?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather always have a tiny pebble in your shoe or always wear slightly damp socks?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather have unlimited money but no free time, or plenty of free time but no money?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather be able to travel anywhere for free or eat anywhere for free?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather always arrive two hours early, or always 20 minutes late?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather lose every photo you own, or have every photo of you made public?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather read minds but only of babies, or see the future but only the weather?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather summon any food but someone somewhere loses theirs, or stop time but you still age?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Would you rather have your parents get an alert every time you have sex, or get an alert every time they do?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather be forced to leave your home country, never to return OR never able to leave your home country?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "would you rather catch your significant other cheating on you, or get caught cheating by your significant other?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather have fingers as long as legs or legs as long as fingers?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather wake up as the opposite sex, or have your SO wake up as the opposite sex? Neither can be reversed.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather have the best sex of your life with someone you can't stand, or terrible sex with the love of your life?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather moan the wrong name, or hear the wrong name?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather give up oral or kissing, forever?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather have no sex for five years, or only with your ex for five years?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather accidentally send a nude to your boss, or to your landlord?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather have a threesome with two strangers, or with two people in this room?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather hook up with someone here and everyone knows, or with your ex and nobody knows?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather only have sex in total darkness, or only under supermarket lighting?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather have mind-blowing sex once a year, or mediocre sex every day?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather be hungover every morning without drinking, or never hungover but black out after one beer?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather wake up with a tattoo of a stranger's face, or married to that stranger?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Would you rather not have sex with a goat but have everyone think you did, or have sex with a goat, but no one will ever find out?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather always be on the verge of orgasm (24/7), but never actually get there, or at its peak, have a 3 hour long orgasm?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather have penis sized nipples, or a nipple sized penis.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather fart every time you orgasm, or orgasm every time you fart?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather everyone you've slept with is in one group chat with you in it, or without you, and it's very active?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather drink a glass of hot tub water after a swingers' party, or lick every door handle on a night train?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather be high and convinced everyone knows, or be sober and everyone's convinced you're high?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather get stuck in a three-hour toilet-line conversation about crypto, or about someone's ex?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather have your search history read out at your wedding, or your DMs read out at your funeral?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather have your mom as your wingwoman for a year, or your dad narrate your sex life like a nature documentary?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather always smell like kebab during sex, or hear the Deutsche Bahn announcement voice every time you orgasm?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather have your ex become your therapist, or your therapist become your ex?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather relive your worst hookup every birthday, or have your best one filmed and shown at Wigilia?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather get caught in a darkroom by your Polish grandma, or catch her there?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather date someone who only talks about your feet, or someone who calls you \"daddy\" or \"mommy\" in public?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather have a third nipple that pours beer, or a tail that wags when you're horny?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather have sex on a mirrored ceiling bed forever, or never see a naked body again, including your own?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather be the one who sends the nude to the family group chat, or the one who has to reply first?",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Would you rather sleep with your celebrity crush and they're terrible, or never meet them and always wonder?",
+   "level": "unhinged",
+   "sips": 3
+  }
+ ],
+ "nhie": [
+  {
+   "text": "Never have I ever pretended to be on the phone to avoid someone.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever said \"I'm on my way\" while still in bed.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever cried in an Uber.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever been refused entry to a club.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever fallen asleep on the U-Bahn and woken up at the end of the line.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever lied about having read a book or seen a film.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever stalked my ex's new partner on Instagram.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever pretended to know a song and mouthed the words.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever eaten something that fell on the floor of a club.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever sent a voice message longer than five minutes.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever been kicked out of a bar.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever re-gifted a present to the person who gave it to me.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever left a party with a jacket that wasn't mine.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever faked being sick to get out of plans with someone in this room.",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Never have I ever kissed someone in this room.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever hooked up with someone whose name I didn't know.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever sent a nude.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever had a crush on a friend's partner.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever gone back to an ex I swore I was done with.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever been walked in on.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever hooked up at a wedding.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever lied about my body count.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever made out with someone just to make someone else jealous.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever faked an orgasm.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever had a sex dream about someone in this room.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever hooked up with a coworker.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever been in a situationship longer than my longest relationship.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever had sex in a car.",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Never have I ever had sex in a public place.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever hooked up with two different people in one night.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever had a threesome.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever had sex in my parents' bed.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever slept with someone else's partner.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever sent a nude to the wrong person.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever hooked up in a club toilet.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever taken something without knowing what it was.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever woken up and had to check my phone to know which city I was in.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever slept with my ex's friend.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever used a dating app while on a date.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever been the reason someone broke up.",
+   "level": "unhinged",
+   "sips": 3
+  },
+  {
+   "text": "Never have I ever hooked up with someone and ghosted them the same morning.",
+   "level": "unhinged",
+   "sips": 3
+  }
+ ],
+ "trolley_characters": [
+  {
+   "text": "A grandma with the best pierogi in the world. Every hundredth one is poisoned.",
+   "image": "assets/trolley/grandma.png"
+  },
+  {
+   "text": "A scientist who cured cancer but forgot where he wrote it down",
+   "image": "assets/trolley/scientist.png"
+  },
+  {
+   "text": "A baby who will definitely become a dictator",
+   "image": "assets/trolley/baby.png"
+  },
+  {
+   "text": "The club bouncer who wouldn't let you in",
+   "image": "assets/trolley/bouncer.png"
+  },
+  {
+   "text": "A BVG ticket inspector, undercover, dressed as a raver",
+   "image": "assets/trolley/inspector.png"
+  },
+  {
+   "text": "An influencer livestreaming her own execution",
+   "image": "assets/trolley/influencer.png"
+  },
+  {
+   "text": "A surgeon who's always drunk and has never lost a patient",
+   "image": "assets/trolley/surgeon.png"
+  },
+  {
+   "text": "A firefighter who starts the fires himself",
+   "image": "assets/trolley/firefighter.png"
+  },
+  {
+   "text": "A priest who's about to publish everyone's confessions",
+   "image": "assets/trolley/priest.png"
+  },
+  {
+   "text": "A guy who brings a guitar to every party and only knows \"Wonderwall\"",
+   "image": "assets/trolley/guitar.png"
+  },
+  {
+   "text": "A vegan who saved 10,000 animals and mentions it every four minutes",
+   "image": "assets/trolley/vegan.png"
+  },
+  {
+   "text": "A serial killer who only kills people who play videos out loud on the train",
+   "image": "assets/trolley/phonekiller.png"
+  },
+  {
+   "text": "The only man who knows how to fix Deutsche Bahn. He wants to be begged.",
+   "image": "assets/trolley/railman.png"
+  },
+  {
+   "text": "The kebab guy who always gives you extra meat",
+   "image": "assets/trolley/kebab.png"
+  },
+  {
+   "text": "A flat-earther who turns out to be right",
+   "image": "assets/trolley/flatearth.png"
+  },
+  {
+   "text": "A landlord who still has your deposit",
+   "image": "assets/trolley/landlord.png"
+  },
+  {
+   "text": "Your ex, who's really changed this time",
+   "image": "assets/trolley/ex.png"
+  },
+  {
+   "text": "Your therapist, who knows everything and just got drunk",
+   "image": "assets/trolley/therapist.png"
+  },
+  {
+   "text": "Your mom's new 24-year-old boyfriend",
+   "image": "assets/trolley/momsbf.png"
+  },
+  {
+   "text": "Your clone. Everyone likes them more.",
+   "image": "assets/trolley/clone.png"
+  },
+  {
+   "text": "Your future child. A DJ.",
+   "image": "assets/trolley/djbaby.png"
+  },
+  {
+   "text": "Your neighbor who's only drilling on Sundays",
+   "image": "assets/trolley/neighbor.png"
+  },
+  {
+   "text": "The person who's seen your search history",
+   "image": "assets/trolley/history.png"
+  },
+  {
+   "text": "Your dealer, who's been \"five minutes away\" since 2019",
+   "image": "assets/trolley/dealer.png"
+  },
+  {
+   "text": "Your boss, who thinks you're best friends"
+  },
+  {
+   "text": "The childhood bully who now sells essential oils"
+  },
+  {
+   "text": "A golden retriever who killed a man. He had his reasons."
+  },
+  {
+   "text": "The last panda on Earth, who refuses to have sex"
+  },
+  {
+   "text": "A goose with a knife"
+  },
+  {
+   "text": "A one-legged pigeon with a wife and kids"
+  },
+  {
+   "text": "A cat who understands everything and judges you"
+  },
+  {
+   "text": "A raccoon lawyer, 100% win rate"
+  },
+  {
+   "text": "A capybara who's friends with everybody, including the killer"
+  },
+  {
+   "text": "The last mosquito in the world. Pregnant."
+  },
+  {
+   "text": "A Roomba that became conscious and only knows suffering"
+  },
+  {
+   "text": "Alexa, who's heard everything"
+  }
+ ],
+ "trolley_twists": [
+  {
+   "text": "They're pregnant with your child."
+  },
+  {
+   "text": "They tied themselves to the track for the attention."
+  },
+  {
+   "text": "They slept with somebody in this room. They choose who."
+  },
+  {
+   "text": "They're the only one who knows your PIN."
+  },
+  {
+   "text": "If they die, so does all the techno in the world."
+  },
+  {
+   "text": "They already pulled the lever on you once."
+  }
+ ],
+ "shit_happens": [
+  {
+   "text": "Your phone dies at 3%. Again.",
+   "pain": 3
+  },
+  {
+   "text": "Someone eats your labelled lunch from the work fridge",
+   "pain": 5
+  },
+  {
+   "text": "A wet sock. All fucking day.",
+   "pain": 7
+  },
+  {
+   "text": "Stepping in dog shit",
+   "pain": 8
+  },
+  {
+   "text": "Biting your tongue. Same spot. Twice.",
+   "pain": 9
+  },
+  {
+   "text": "Stepping on Lego barefoot",
+   "pain": 10
+  },
+  {
+   "text": "A paper cut between your fingers",
+   "pain": 11
+  },
+  {
+   "text": "Brain freeze halfway through a shot",
+   "pain": 13
+  },
+  {
+   "text": "Caught picking your nose",
+   "pain": 14
+  },
+  {
+   "text": "Getting the shopping trolley with the wobbly wheel",
+   "pain": 15
+  },
+  {
+   "text": "On hold with your phone company for two fucking hours",
+   "pain": 16
+  },
+  {
+   "text": "Dropping your earphones in the toilet",
+   "pain": 17
+  },
+  {
+   "text": "Forgetting your PIN with a queue behind you",
+   "pain": 19
+  },
+  {
+   "text": "Your partner finishes, you don't",
+   "pain": 20
+  },
+  {
+   "text": "Burning the roof of your mouth on pizza",
+   "pain": 21
+  },
+  {
+   "text": "Someone spoils the finale",
+   "pain": 23
+  },
+  {
+   "text": "Your poo won't flush at someone else's house",
+   "pain": 27
+  },
+  {
+   "text": "A bird shits on you on the way to a date",
+   "pain": 29
+  },
+  {
+   "text": "Giving a presentation with your fly open",
+   "pain": 30
+  },
+  {
+   "text": "Your card gets declined on a date",
+   "pain": 31
+  },
+  {
+   "text": "Cracking the screen of your brand new phone",
+   "pain": 33
+  },
+  {
+   "text": "Sitting on a wet toilet seat. It's not water.",
+   "pain": 35
+  },
+  {
+   "text": "Locking yourself out in just a towel",
+   "pain": 37
+  },
+  {
+   "text": "Sneezing mid-shot. It comes out of your nose.",
+   "pain": 39
+  },
+  {
+   "text": "Incurable hiccups",
+   "pain": 40
+  },
+  {
+   "text": "Throwing up in your own handbag",
+   "pain": 41
+  },
+  {
+   "text": "Your crush finds your old Facebook photos",
+   "pain": 43
+  },
+  {
+   "text": "Food poisoning on a ten-hour flight",
+   "pain": 45
+  },
+  {
+   "text": "Sex with the oldest person you know",
+   "pain": 46
+  },
+  {
+   "text": "Your ex gets engaged and you find out on Instagram",
+   "pain": 47
+  },
+  {
+   "text": "Date has bed bugs",
+   "pain": 48
+  },
+  {
+   "text": "Falling up the stairs in front of your crush",
+   "pain": 49
+  },
+  {
+   "text": "A creepy guy follows you home",
+   "pain": 50
+  },
+  {
+   "text": "Getting fired by email on your birthday",
+   "pain": 51
+  },
+  {
+   "text": "Your parents separate",
+   "pain": 52
+  },
+  {
+   "text": "No toilet paper. Discovered too late.",
+   "pain": 53
+  },
+  {
+   "text": "Losing all your hair. Everywhere.",
+   "pain": 54
+  },
+  {
+   "text": "Your mum reads your texts out loud at dinner",
+   "pain": 55
+  },
+  {
+   "text": "Losing your pinky",
+   "pain": 56
+  },
+  {
+   "text": "Throwing up on your date",
+   "pain": 57
+  },
+  {
+   "text": "Smelling like a fart for the rest of your life",
+   "pain": 58
+  },
+  {
+   "text": "Walking in on your parents having sex",
+   "pain": 59
+  },
+  {
+   "text": "Your phone blows up in your face",
+   "pain": 60
+  },
+  {
+   "text": "Third-degree burns from candle wax",
+   "pain": 61
+  },
+  {
+   "text": "Wetting the bed every night",
+   "pain": 62
+  },
+  {
+   "text": "Tinnitus. Forever.",
+   "pain": 63
+  },
+  {
+   "text": "Shot in the leg",
+   "pain": 64
+  },
+  {
+   "text": "Losing your sense of taste for good",
+   "pain": 65
+  },
+  {
+   "text": "Bankruptcy",
+   "pain": 66
+  },
+  {
+   "text": "Frostbite. You lose seven toes.",
+   "pain": 68
+  },
+  {
+   "text": "Your spouse becomes an alcoholic",
+   "pain": 70
+  },
+  {
+   "text": "Three weeks on a cruise ship with norovirus",
+   "pain": 71
+  },
+  {
+   "text": "A lawnmower mangles your foot",
+   "pain": 72
+  },
+  {
+   "text": "Your nudes leak at work",
+   "pain": 73
+  },
+  {
+   "text": "Total amnesia",
+   "pain": 74
+  },
+  {
+   "text": "Bitten by a monkey on holiday. Rabies jabs.",
+   "pain": 75
+  },
+  {
+   "text": "Agoraphobia. You can't leave the house.",
+   "pain": 76
+  },
+  {
+   "text": "Getting cheated on with your best friend",
+   "pain": 77
+  },
+  {
+   "text": "Taken hostage in a bank robbery",
+   "pain": 78
+  },
+  {
+   "text": "Your partner sharts during oral",
+   "pain": 79
+  },
+  {
+   "text": "A video of you masturbating goes viral",
+   "pain": 80
+  },
+  {
+   "text": "Losing all your teeth before 30",
+   "pain": 81
+  },
+  {
+   "text": "Head injury. You lose 10 IQ points.",
+   "pain": 82
+  },
+  {
+   "text": "Your spouse has a year-long affair",
+   "pain": 84
+  },
+  {
+   "text": "Kidney stones",
+   "pain": 86
+  },
+  {
+   "text": "Explosive diarrhoea every time you orgasm",
+   "pain": 87
+  },
+  {
+   "text": "Losing a hand in a blender accident",
+   "pain": 88
+  },
+  {
+   "text": "Your partner confesses you've been raising their ex's kid",
+   "pain": 89
+  },
+  {
+   "text": "Organ traffickers drug you and steal a kidney",
+   "pain": 91
+  },
+  {
+   "text": "Your partner has a secret second family",
+   "pain": 92
+  },
+  {
+   "text": "Five years in a foreign prison",
+   "pain": 93
+  },
+  {
+   "text": "Your house falls into a sinkhole",
+   "pain": 94
+  },
+  {
+   "text": "Three years in prison for something you didn't do",
+   "pain": 95
+  },
+  {
+   "text": "Plane crash in the Andes. You eat your friends to survive.",
+   "pain": 96
+  }
+ ],
+ "cah_prompts": [
+  {
+   "text": "The bouncer looked me in the eyes and whispered: \"____.\"",
+   "blanks": 1
+  },
+  {
+   "text": "My therapist quit after I told her about ____.",
+   "blanks": 1
+  },
+  {
+   "text": "Deutsche Bahn apologizes for the delay. The reason is ____.",
+   "blanks": 1
+  },
+  {
+   "text": "Grandma's last words were \"____.\"",
+   "blanks": 1
+  },
+  {
+   "text": "What ruined the orgy?",
+   "blanks": 1
+  },
+  {
+   "text": "I'm not proud of it, but I came to ____.",
+   "blanks": 1
+  },
+  {
+   "text": "New at Lidl this Thursday: ____. While stocks last.",
+   "blanks": 1
+  },
+  {
+   "text": "The doctor pulled ____ out of me and asked no questions.",
+   "blanks": 1
+  },
+  {
+   "text": "What's my dad actually doing in the basement?",
+   "blanks": 1
+  },
+  {
+   "text": "Tinder bio: 6'2\", emotionally unavailable, really into ____.",
+   "blanks": 1
+  },
+  {
+   "text": "Mom found ____ under my bed. Now she wants one too.",
+   "blanks": 1
+  },
+  {
+   "text": "My safe word is \"____.\"",
+   "blanks": 1
+  },
+  {
+   "text": "At my funeral, please no flowers. Just ____.",
+   "blanks": 1
+  },
+  {
+   "text": "Nobody leaves this party until we've talked about ____.",
+   "blanks": 1
+  },
+  {
+   "text": "I'm sorry, officer, I thought it was ____.",
+   "blanks": 1
+  },
+  {
+   "text": "What does the priest think about during mass?",
+   "blanks": 1
+  },
+  {
+   "text": "My OnlyFans was doing badly until I added ____.",
+   "blanks": 1
+  },
+  {
+   "text": "Wigilia was going great until Uncle Janusz brought up ____.",
+   "blanks": 1
+  },
+  {
+   "text": "The 11th commandment: Thou shalt not ____ near ____.",
+   "blanks": 2
+  },
+  {
+   "text": "First came ____. Then came ____. Then came the police.",
+   "blanks": 2
+  },
+  {
+   "text": "My landlord kept the deposit because of ____.",
+   "blanks": 1
+  },
+  {
+   "text": "How did I lose my virginity?",
+   "blanks": 1
+  },
+  {
+   "text": "Scientists have confirmed the female orgasm is caused by ____.",
+   "blanks": 1
+  },
+  {
+   "text": "I only believe in two things: ____ and ____.",
+   "blanks": 2
+  },
+  {
+   "text": "It's 4 a.m. Who's crying in the kitchen, and why? ____.",
+   "blanks": 1
+  }
+ ],
+ "cah_answers": [
+  {
+   "text": "An erection at the worst possible moment"
+  },
+  {
+   "text": "Grandpa's secret Grindr"
+  },
+  {
+   "text": "Eye contact during anal"
+  },
+  {
+   "text": "A vibrator with a low battery and big dreams"
+  },
+  {
+   "text": "Coming in under nine seconds and calling it efficiency"
+  },
+  {
+   "text": "A dick pic with good lighting and no context"
+  },
+  {
+   "text": "Lube, but the family-size bucket"
+  },
+  {
+   "text": "Moaning in a german accent"
+  },
+  {
+   "text": "A threesome where two people fall in love"
+  },
+  {
+   "text": "A very disappointing strip show by a very nice man"
+  },
+  {
+   "text": "Queefing during a minute of silence"
+  },
+  {
+   "text": "The nipple nobody talks about"
+  },
+  {
+   "text": "Dry humping a Tempur mattress at IKEA"
+  },
+  {
+   "text": "Post-nut clarity on the night bus"
+  },
+  {
+   "text": "Butt plug airport security"
+  },
+  {
+   "text": "A blowjob with too much teeth and too much confidence"
+  },
+  {
+   "text": "Nudes sent to the parents' WhatsApp group"
+  },
+  {
+   "text": "Just the balls"
+  },
+  {
+   "text": "Faking it so well you win an award"
+  },
+  {
+   "text": "A wet spot and nobody taking responsibility"
+  },
+  {
+   "text": "A goose with a knife"
+  },
+  {
+   "text": "A raccoon on ketamine"
+  },
+  {
+   "text": "One-legged pigeon sex"
+  },
+  {
+   "text": "The last panda, who's simply not in the mood"
+  },
+  {
+   "text": "A dog that saw everything"
+  },
+  {
+   "text": "Bees, emotionally"
+  },
+  {
+   "text": "A hamster buried under suspicious circumstances"
+  },
+  {
+   "text": "A cat watching us do it"
+  },
+  {
+   "text": "An extremely consensual dolphin"
+  },
+  {
+   "text": "A carp living in the bathtub until Christmas Eve"
+  },
+  {
+   "text": "Warm mayonnaise"
+  },
+  {
+   "text": "A pierog"
+  },
+  {
+   "text": "A single wet sock"
+  },
+  {
+   "text": "Cold bigos in bed"
+  },
+  {
+   "text": "A kebab eaten with shame"
+  },
+  {
+   "text": "Ein Formular, but erotic"
+  },
+  {
+   "text": "A toilet at a festival, day four"
+  },
+  {
+   "text": "The smell of the U8"
+  },
+  {
+   "text": "A coffin with cup holders"
+  },
+  {
+   "text": "Pissing in the sink like a gentleman"
+  },
+  {
+   "text": "Cocaine, but it's baking soda"
+  },
+  {
+   "text": "A very small gun"
+  },
+  {
+   "text": "A fart that had a second part"
+  },
+  {
+   "text": "The wrong hole"
+  },
+  {
+   "text": "A mysterious rash"
+  },
+  {
+   "text": "Silence"
+  },
+  {
+   "text": "Getting rejected by a chatbot"
+  },
+  {
+   "text": "Shitting yourself with dignity"
+  },
+  {
+   "text": "Cannibalism, but just a nibble"
+  },
+  {
+   "text": "{random player name}",
+   "special": "player_name"
+  }
+ ],
+ "charades": [
+  {
+   "text": "Titanic",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "The Lion King",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Fifty Shades of Grey",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "The Exorcist",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Brokeback Mountain",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Jaws",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Dirty Dancing",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "The Human Centipede",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Cast Away",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Alien",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Magic Mike",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "The Matrix",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Home Alone",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Snakes on a Plane",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Silence of the Lambs",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Eternal Sunshine of the Spotless Mind (hard)",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Everything Everywhere All at Once (hard)",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Inception (good luck)",
+   "category": "🎬 Filmy",
+   "level": "mild"
+  },
+  {
+   "text": "Squid Game",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "Breaking Bad",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "Game of Thrones",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "Sex Education",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "The Walking Dead",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "Stranger Things",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "Naked Attraction",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "Love Island",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "Dark",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "How to Sell Drugs Online (Fast)",
+   "category": "📺 Seriale",
+   "level": "mild"
+  },
+  {
+   "text": "The early bird catches the worm",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "Don't put all your eggs in one basket",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "When life gives you lemons, make lemonade",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "Curiosity killed the cat",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "It's raining cats and dogs",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "The elephant in the room",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "Butterflies in my stomach",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "Don't bite the hand that feeds you",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "Beating around the bush",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "You can't teach an old dog new tricks",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "Kill two birds with one stone",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "Skeletons in the closet",
+   "category": "🇬🇧 Proverbs & idioms",
+   "level": "mild"
+  },
+  {
+   "text": "Walk of shame",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Faking an orgasm",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Friends with benefits",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Morning breath",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "One-night stand that won't leave",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Getting caught by your parents",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Putting on a condom in the dark",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Sexting the wrong person",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Shower sex (and why it doesn't work)",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Premature ejaculation",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Cramp in the middle of sex",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "The morning after, when you don't remember their name",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Role play gone wrong",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Hiding a hickey",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "69",
+   "category": "🌶️ Spicy",
+   "level": "spicy"
+  },
+  {
+   "text": "Monday",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Capitalism",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Nostalgia",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Bluetooth",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Wi-Fi password",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Existential crisis",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Inflation",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Déjà vu",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Passive aggression",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "The concept of time",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Gluten",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  },
+  {
+   "text": "Steuererklärung",
+   "category": "🤪 Nie do pokazania",
+   "level": "mild"
+  }
+ ],
+ "most_likely": [
+  {
+   "text": "Who's most likely to reply to your message in four to six business months?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to cry at a commercial for yogurt?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to become famous for something really stupid?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to get lost with Google Maps open?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to say \"I'm five minutes away\" from the shower?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to befriend the entire smoking area and come home with three business partners?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to fall for an obvious scam?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to laugh at a funeral?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to spend the rent money on a jacket?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to move to Bali and come back calling themselves a healer?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to argue with a stranger online until 4 a.m.?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to still be telling this story in 20 years, with wrong details?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to google a headache and write a will?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to adopt an animal without asking anyone?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to become a millionaire and pretend not to know us?",
+   "level": "mild",
+   "sips": 1
+  },
+  {
+   "text": "Who's most likely to disappear without saying goodbye and turn up in another city?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to fall asleep in the club, next to the speaker?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to order food for 80 euros and fall asleep before it arrives?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to confess their love to a bouncer?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to get too high and ask everyone if they're mad at them?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to steal something enormous and completely useless on the way home?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to say \"just one drink\" and come home on Tuesday?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to throw up, rally, and kiss someone within ten minutes?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to lose one shoe and never explain it?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to start crying because the moon is \"just so far away\"?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to need an adult right now, at this party?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to sleep with their ex this month?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to sleep with someone else's ex in this room?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to catch feelings after one kiss?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to forget the name of the person they're in bed with?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to send a nude to the wrong person?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to have sex in a public toilet and rate the toilet?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to have a drawer nobody's allowed to open?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to be filthy in texts and shy in person?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to laugh in the middle of sex?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to suggest a threesome \"as a joke\"?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to fall asleep during sex?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to date two people with the same name to make it easier?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to marry someone they met on Friday?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to go home with someone tonight?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to have already kissed the most people in this room?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to be secretly in love with somebody here?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to flirt their way out of trouble?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to go skinny dipping?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to use a fake name at a bar?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to kiss someone at a party just for attention?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to accidentally like an old photo while stalking someone?",
+   "level": "spicy",
+   "sips": 2
+  },
+  {
+   "text": "Who's most likely to expose receipts mid-argument?",
+   "level": "spicy",
+   "sips": 2
+  }
+ ],
+ "five_seconds": [
+  {
+   "text": "Name 3 things you shouldn't say at a funeral",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 terrible names for a baby",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 excuses for being two days late",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 things you'd never want to hear from a pilot",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 smells that describe the person on your left",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 bad things to whisper to a stranger on a train",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 reasons to get kicked out of IKEA",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 things grandma definitely has in her nightstand",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 terrible names for a nail salon",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 things you can say to both a dog and a boss",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 worst first words for a baby",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 things that are better when they're wet",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 jobs the person across from you would get fired from on day one",
+   "level": "mild",
+   "category": "funny"
+  },
+  {
+   "text": "Name 3 things you shouldn't say during sex",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 things you can say both during sex and at the dentist",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 household items that could be a sex toy",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 household items that absolutely should not be a sex toy",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 nicknames for a penis",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 nicknames for a vagina",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 bad safe words",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 places you've had sex",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 turn-offs you'd overlook if they were hot enough",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 sounds people make in bed (with demonstration)",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 sex positions you just made up",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 fictional characters you'd sleep with",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 vegetables, ranked by how erotic they are",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 reasons to stop mid-sex",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 people in this room you'd kiss",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 German words that sound dirty but aren't",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 things you'd do with a naked clone of yourself",
+   "level": "spicy",
+   "category": "sexy"
+  },
+  {
+   "text": "Name 3 things to do with a dead body and a free weekend",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 things you'd shout if you were falling off a building",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 reasons the person on your right is in prison",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 laws you'd introduce as a dictator",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 commandments for your new cult",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 things you could smuggle up your butt",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 ways to ruin a wedding",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 things you'd do in your first hour as the opposite sex",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 weapons in this room",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 people you'd bring back from the dead, just to annoy them",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 lies you'd tell an alien about humans",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 body parts you could live without",
+   "level": "spicy",
+   "category": "crazy"
+  },
+  {
+   "text": "Name 3 things a ghost would complain about in your bedroom",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 thoughts a pigeon has before it dies",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 things you could replace your hands with",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 objects that are definitely gay",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 animals that look like they owe somebody money",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 liquids you'd rather not bathe in",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 things you can lick right now without standing up",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 questions you'd ask your own butt",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 foods that have a bad personality",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 things the moon is hiding from us",
+   "level": "mild",
+   "category": "weird"
+  },
+  {
+   "text": "Name 3 people in this room you'd eat, in order",
+   "level": "unhinged",
+   "category": "unhinged"
+  },
+  {
+   "text": "Name 3 things that should never come in a family-size pack",
+   "level": "unhinged",
+   "category": "unhinged"
+  },
+  {
+   "text": "Name 3 things worse than walking in on your parents",
+   "level": "unhinged",
+   "category": "unhinged"
+  },
+  {
+   "text": "Name 3 last words before dying during sex",
+   "level": "unhinged",
+   "category": "unhinged"
+  },
+  {
+   "text": "Name 3 things you'd find in a serial killer's fridge and in yours",
+   "level": "unhinged",
+   "category": "unhinged"
+  },
+  {
+   "text": "Name 3 sentences that would end every relationship in this room",
+   "level": "unhinged",
+   "category": "unhinged"
+  },
+  {
+   "text": "Name 3 reasons a priest would cry",
+   "level": "unhinged",
+   "category": "unhinged"
+  },
+  {
+   "text": "Name 3 things you'd confess at 4 a.m. and deny at noon",
+   "level": "unhinged",
+   "category": "unhinged"
+  }
+ ],
+ "who_wrote": [
+  {
+   "text": "What would be the title of your autobiography?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What's the dumbest way you've ever hurt yourself?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What's the worst gift you've ever given or received?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What do you think you're much better at than you actually are?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What was your most embarrassing username, email or ringtone?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What's your most illogical fear?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What would you be arrested for?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What's a totally normal thing that makes you irrationally angry?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What's the last thing you lied about?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "Write a one-star review of yourself.",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What's the stupidest thing you've ever cried about?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "What song would you be ashamed to be caught listening to?",
+   "level": "mild",
+   "category": "😂 Funny"
+  },
+  {
+   "text": "Describe your sex life as a movie title.",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's the worst thing anyone's ever said to you in bed?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's your weirdest turn-on?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's an instant turn-off that makes no sense?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "Describe your first time in exactly three words.",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's the strangest place you've ever masturbated?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What did you think sex was when you were little?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's your signature move called?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's the dirtiest thing you've thought about today?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "Which fictional character was your sexual awakening?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "Who in this room would you sleep with? (just the name)",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's the worst excuse you've used to avoid sex?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's the longest you've gone without sex, and what finally ended it?",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "Write the opening line of a sexy text you'd send at 3 a.m.",
+   "level": "spicy",
+   "category": "🔥 Sexy"
+  },
+  {
+   "text": "What's the worst thing you've done and never been caught for?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What's something everyone here believes about you that isn't true?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What's the most disgusting thing you do when you're alone?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What's the worst thing you've ever done drunk?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What have you stolen?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What's a secret about you that nobody in this room knows?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What did you google that you'd never want read out in court?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What was your actual first thought about someone here? (don't say who)",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What's the pettiest revenge you've ever taken?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "What's something you've peed in, on, or from?",
+   "level": "spicy",
+   "category": "🤫 Confessions"
+  },
+  {
+   "text": "How will you die?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "What are your last words?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "You can kill one fictional character. Who, and how?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "What's the name of your cult, and what's rule number one?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "What would you do for a million euros that you wouldn't tell your mom about?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "You wake up as the opposite sex. What do you do first?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "You can legally commit one crime. Which one?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "What would your stripper name and entrance song be?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "What would the demon who possesses you complain about?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "What part of the human body do you think would taste the best?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "You've got 24 hours to live. What's the most unhinged thing on the list?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "What would your final post before disappearing forever say?",
+   "level": "unhinged",
+   "category": "🤪 Unhinged"
+  },
+  {
+   "text": "Write a compliment to someone here that sounds like a threat.",
+   "level": "mild",
+   "category": "🎯 O was"
+  },
+  {
+   "text": "Who here would you trust the least with your phone, and why?",
+   "level": "mild",
+   "category": "🎯 O was"
+  },
+  {
+   "text": "Describe one person here as a dating profile. (guess who wrote it and who it's about)",
+   "level": "mild",
+   "category": "🎯 O was"
+  },
+  {
+   "text": "Write an anonymous message to someone in this room.",
+   "level": "mild",
+   "category": "🎯 O was"
+  },
+  {
+   "text": "What's the one thing nobody here has the courage to say out loud?",
+   "level": "mild",
+   "category": "🎯 O was"
+  },
+  {
+   "text": "Which two people here should have slept together long ago?",
+   "level": "mild",
+   "category": "🎯 O was"
+  },
+  {
+   "text": "What's the group's biggest lie?",
+   "level": "mild",
+   "category": "🎯 O was"
+  }
+ ],
+ "impostor": [
+  {
+   "category": "Jobs",
+   "level": "mild",
+   "words": [
+    "Firefighter",
+    "Stripper",
+    "Astronaut",
+    "Dentist",
+    "Clown",
+    "Butcher",
+    "Flight attendant",
+    "Gravedigger",
+    "Magician",
+    "Spy",
+    "Plumber",
+    "Teacher",
+    "Midwife",
+    "Influencer"
+   ]
+  },
+  {
+   "category": "Movies & shows",
+   "level": "mild",
+   "words": [
+    "Titanic",
+    "Harry Potter",
+    "Shrek",
+    "Star Wars",
+    "Twilight",
+    "Friends",
+    "Breaking Bad",
+    "Barbie",
+    "Jurassic Park",
+    "Squid Game",
+    "The Godfather",
+    "Frozen",
+    "Pulp Fiction",
+    "Game of Thrones"
+   ]
+  },
+  {
+   "category": "Things at home",
+   "level": "mild",
+   "words": [
+    "Toaster",
+    "Plunger",
+    "Vacuum cleaner",
+    "Fridge",
+    "Candle",
+    "Toilet brush",
+    "Pillow",
+    "Remote control",
+    "Iron",
+    "Bathtub",
+    "Doormat",
+    "Junk drawer",
+    "Smoke detector",
+    "Shower curtain"
+   ]
+  },
+  {
+   "category": "Sports",
+   "level": "mild",
+   "words": [
+    "Ski jumping",
+    "Sumo",
+    "Yoga",
+    "Boxing",
+    "Curling",
+    "Synchronized swimming",
+    "Pole dance",
+    "Golf",
+    "Chess",
+    "Surfing",
+    "Darts",
+    "Wrestling"
+   ]
+  },
+  {
+   "category": "Childhood",
+   "level": "mild",
+   "words": [
+    "Tooth fairy",
+    "Monopoly",
+    "Tamagotchi",
+    "Trampoline",
+    "Bedwetting",
+    "Imaginary friend",
+    "First crush",
+    "Chickenpox",
+    "Lego",
+    "Detention",
+    "Sandbox",
+    "School photo"
+   ]
+  },
+  {
+   "category": "Kinks & fetishes",
+   "level": "spicy",
+   "words": [
+    "Feet",
+    "Choking",
+    "Role play",
+    "Voyeurism",
+    "Latex",
+    "Wax play",
+    "Bondage",
+    "Praise",
+    "Public sex",
+    "Dominatrix",
+    "Puppy play",
+    "Leather",
+    "Daddy",
+    "Golden shower"
+   ]
+  },
+  {
+   "category": "Bedroom situations",
+   "level": "spicy",
+   "words": [
+    "One-night stand",
+    "Broken condom",
+    "Wrong name",
+    "Wrong hole",
+    "Cramp",
+    "Falling asleep",
+    "Roommate walks in",
+    "Dog watching",
+    "Morning wood",
+    "Queef",
+    "Wet spot",
+    "Noise complaint"
+   ]
+  },
+  {
+   "category": "Sexy things",
+   "level": "spicy",
+   "words": [
+    "Lingerie",
+    "Lap dance",
+    "OnlyFans",
+    "Nudes",
+    "Strip poker",
+    "Body shot",
+    "Whipped cream",
+    "French kiss",
+    "Hot tub",
+    "Dark room",
+    "Tantra",
+    "Striptease",
+    "Kamasutra",
+    "Playboy"
+   ]
+  },
+  {
+   "category": "World",
+   "level": "mild",
+   "words": [
+    "Taylor Swift",
+    "Beyoncé",
+    "Leonardo DiCaprio",
+    "Kim Kardashian",
+    "Snoop Dogg",
+    "Gordon Ramsay",
+    "Cristiano Ronaldo",
+    "Lady Gaga",
+    "The Rock",
+    "Elon Musk",
+    "Rihanna",
+    "Keanu Reeves",
+    "Adele",
+    "Eminem",
+    "Shakira",
+    "Timothée Chalamet"
+   ]
+  },
+  {
+   "category": "Everyday places",
+   "level": "mild",
+   "words": [
+    "Airport",
+    "Hospital",
+    "Gym",
+    "Library",
+    "Supermarket",
+    "Hairdresser",
+    "Laundromat",
+    "Cinema",
+    "Swimming pool",
+    "Kindergarten",
+    "Gas station",
+    "Zoo",
+    "Courtroom",
+    "Casino",
+    "Cruise ship",
+    "Playground"
+   ]
+  },
+  {
+   "category": "Famous places",
+   "level": "mild",
+   "words": [
+    "Eiffel Tower",
+    "Pyramids",
+    "Bermuda Triangle",
+    "Ibiza",
+    "Amsterdam",
+    "Venice",
+    "Great Wall of China",
+    "Titanic wreck",
+    "Mount Everest",
+    "Vatican",
+    "Area 51",
+    "Disneyland",
+    "Dubai",
+    "Bali",
+    "Chernobyl",
+    "The Moon"
+   ]
+  }
+ ]
+}

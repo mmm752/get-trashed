@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get Trashed – doodle</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Rubik:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B1030}a:hover{color:#5E2A63}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 24px 32px; background: #FFC93C; font-family: Rubik, sans-serif; color: #2B1030; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 6px">
+    <h1 style="margin: 0; font-family: Shrikhand, serif; font-weight: 400; font-size: 44px; line-height: 1; color: #FFF6EE; text-shadow: 4px 4px 0 #2B1030; transform: rotate(-3deg); transform-origin: left center">Ruin Ola.</h1>
+    <span aria-label="{{secs}} seconds left" style="{{ringStyle}}">
+      <span style="width: 40px; height: 40px; border-radius: 50%; background: #FFF6EE; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800">{{secs}}</span>
+    </span>
+  </div>
+
+  <div style="position: relative; width: 342px; height: 342px; border-radius: 50%; border: 5px solid #2B1030; box-sizing: border-box; overflow: hidden; background: #C9E6FF; box-shadow: 0 0 0 6px #FFF6EE, 0 0 0 9px #2B1030; align-self: center; margin-top: 8px">
+    <svg viewBox="0 0 340 340" width="100%" height="100%" role="img" aria-label="Ola's selfie, draw on it" onPointerDown="{{down}}" style="display: block; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair">
+      <rect width="340" height="340" fill="#C9E6FF"/>
+      <path d="M10 360 Q170 230 330 360Z" fill="#C68B5E"/>
+      <circle cx="170" cy="150" r="78" fill="#C68B5E"/>
+      <path d="M92 146 Q92 66 170 68 Q248 66 248 146 Q236 104 170 102 Q104 104 92 146Z" fill="#3A2418"/>
+      <circle cx="144" cy="150" r="7" fill="#2B1030"/>
+      <circle cx="196" cy="150" r="7" fill="#2B1030"/>
+      <path d="M150 196 Q170 210 190 196" fill="none" stroke="#2B1030" stroke-width="5" stroke-linecap="round"/>
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+        <path d="{{l.d}}" fill="none" stroke="{{l.color}}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </sc-for>
+    </svg>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px">
+    <sc-for list="{{swatches}}" as="s" hint-placeholder-count="4">
+      <button onClick="{{s.pick}}" aria-label="{{s.name}}" aria-pressed="{{s.pressed}}" style="{{s.style}}"></button>
+    </sc-for>
+    <button onClick="{{undo}}" aria-label="Undo" style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #2B1030; background: #FFF6EE; display: flex; align-items: center; justify-content: center; padding: 0; margin-left: 8px; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B1030" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 L4 9 L9 4"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+    </button>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <a href="05-pick-a-game.html" style="display: block; text-align: center; text-decoration: none; background: #2B1030; color: #FFF6EE; font-size: 22px; font-weight: 800; padding: 20px; border-radius: 22px; box-shadow: 0 6px 0 #FF5A1F">Done. Sorry Ola.</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      color: '#FF5A1F', secs: 18, cur: null,
+      paths: [
+        { color: '#FF5A9E', d: 'M128 182 Q148 166 170 180 Q192 166 212 182 Q224 194 216 202' },
+        { color: '#2B1030', d: 'M118 92 L104 40 L140 78 M222 92 L236 40 L200 78' },
+      ],
+    };
+  }
+  componentDidMount() { this.t = setInterval(() => this.setState((s) => ({ secs: s.secs <= 0 ? 30 : s.secs - 1 })), 1000); }
+  componentWillUnmount() { clearInterval(this.t); this.stop(); }
+  pt(e) {
+    const r = this.el.getBoundingClientRect();
+    return [Math.round((e.clientX - r.left) / r.width * 340), Math.round((e.clientY - r.top) / r.height * 340)];
+  }
+  stop() {
+    const w = this.win || window;
+    if (this.onMove) { w.removeEventListener('pointermove', this.onMove); w.removeEventListener('pointerup', this.onUp); w.removeEventListener('pointercancel', this.onUp); }
+    this.onMove = null;
+  }
+  start(e) {
+    e.preventDefault();
+    this.stop();
+    this.el = e.currentTarget;
+    this.win = (this.el.ownerDocument && this.el.ownerDocument.defaultView) || window;
+    const color = this.state.color;
+    this.pts = [this.pt(e)];
+    this.pts.push(this.pts[0]);
+    this.setState({ cur: { color, pts: this.pts.slice() } });
+    let queued = false;
+    this.onMove = (ev) => {
+      ev.preventDefault();
+      this.pts.push(this.pt(ev));
+      if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; if (this.pts) this.setState({ cur: { color, pts: this.pts.slice() } }); }); }
+    };
+    this.onUp = () => {
+      const d = this.toD(this.pts);
+      this.pts = null;
+      this.stop();
+      this.setState((s) => ({ cur: null, paths: s.paths.concat([{ color, d }]) }));
+    };
+    this.win.addEventListener('pointermove', this.onMove, { passive: false });
+    this.win.addEventListener('pointerup', this.onUp);
+    this.win.addEventListener('pointercancel', this.onUp);
+  }
+  toD(pts) { return 'M' + pts.map((p) => p[0] + ' ' + p[1]).join(' L'); }
+  renderVals() {
+    const { color, secs, cur, paths } = this.state;
+    const toD = (pts) => 'M' + pts.map((p) => p[0] + ' ' + p[1]).join(' L');
+    const lines = paths.concat(cur ? [{ color: cur.color, d: toD(cur.pts) }] : []);
+    const sw = [['Orange', '#FF5A1F'], ['Pink', '#FF5A9E'], ['Ink', '#2B1030'], ['Blue', '#2E7CF6']].map(([name, c]) => ({
+      name, pressed: color === c ? 'true' : 'false',
+      style: 'width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; background: ' + c + '; border: 3px solid #2B1030;' + (color === c ? ' box-shadow: 0 0 0 4px #FFF6EE, 0 0 0 7px #2B1030; transform: scale(1.08);' : ''),
+      pick: () => this.setState({ color: c }),
+    }));
+    const pct = Math.round(secs / 30 * 100);
+    return {
+      secs, lines, swatches: sw,
+      ringStyle: 'width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; border: 4px solid #2B1030; display: flex; align-items: center; justify-content: center; background: conic-gradient(#FF5A1F 0 ' + pct + '%, #FFF6EE ' + pct + '% 100%)',
+      down: (e) => this.start(e),
+      undo: () => this.setState((s) => ({ paths: s.paths.slice(0, -1) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

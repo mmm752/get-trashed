@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get Trashed – trolley dilemma</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Rubik:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B1030}a:hover{color:#5E2A63}
+@keyframes idle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes goL{0%{transform:translate(0,0)}35%{transform:translate(0,-72px)}100%{transform:translate(-118px,-196px) rotate(-32deg)}}
+@keyframes goR{0%{transform:translate(0,0)}35%{transform:translate(0,-72px)}100%{transform:translate(118px,-196px) rotate(32deg)}}
+@keyframes splat{0%{transform:scale(0) rotate(-30deg);opacity:0}50%{transform:scale(1.35) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+@keyframes slam{0%{transform:translateY(-14px) scale(1.15);opacity:0}100%{transform:none;opacity:1}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 24px 32px; background: #F9B8D6; font-family: Rubik, sans-serif; color: #2B1030; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px">
+    <h1 style="margin: 0; font-family: Shrikhand, serif; font-weight: 400; font-size: 34px; line-height: 1; text-shadow: 3px 3px 0 #FF5A1F; transform: rotate(-3deg); transform-origin: left center">Kasia, pull<br>the lever.</h1>
+    <span aria-label="{{secs}} seconds to argue" style="{{ringStyle}}">
+      <span style="width: 40px; height: 40px; border-radius: 50%; background: #FFF6EE; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">{{secs}}</span>
+    </span>
+  </div>
+
+  <div style="position: relative; height: 300px; border-radius: 28px; background: #FFF6EE; border: 3px solid #2B1030; overflow: hidden">
+    <svg viewBox="0 0 336 294" width="336" height="294" aria-hidden="true" style="position: absolute; inset: 0">
+      <path d="M168 300 L168 190 Q168 160 140 130 L52 46 M168 190 Q168 160 196 130 L284 46" fill="none" stroke="#2B1030" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M168 300 L168 190 Q168 160 140 130 L52 46 M168 190 Q168 160 196 130 L284 46" fill="none" stroke="#B07A4A" stroke-width="11" stroke-dasharray="4 9"/>
+      <g style="{{leverStyle}}"><path d="M226 214 L226 176" stroke="#2B1030" stroke-width="6" stroke-linecap="round"/><circle cx="226" cy="172" r="9" fill="#FF5A1F" stroke="#2B1030" stroke-width="3"/></g>
+      <rect x="210" y="210" width="32" height="14" rx="5" fill="#2B1030"/>
+    </svg>
+
+    <div style="position: absolute; left: 4px; top: 4px; width: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <div style="{{leftFace}}">
+        <img src="../../assets/trolley/grandma.png" alt="Raccoon grandma with poisoned pierogi" style="width: 100%; height: 100%; object-fit: contain; display: block">
+      </div>
+      <span style="{{leftSplat}}">SPLAT!</span>
+    </div>
+    <div style="position: absolute; right: 4px; top: 4px; width: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <div style="{{rightFace}}">
+        <img src="../../assets/trolley/bouncer.png" alt="Raccoon club bouncer" style="width: 100%; height: 100%; object-fit: contain; display: block">
+      </div>
+      <span style="{{rightSplat}}">SPLAT!</span>
+    </div>
+
+    <div style="{{trolleyStyle}}">
+      <img src="../../assets/mascot/tipsy.png" alt="Raccoon driving a trash-bin trolley" style="position: absolute; left: 12px; top: -30px; width: 50px; height: 50px; object-fit: contain">
+      <svg viewBox="0 0 74 58" width="74" height="58" aria-hidden="true" style="position: absolute; left: 0; top: 10px">
+        <path d="M6 10 H68 L62 46 H12 Z" fill="#6FBF73" stroke="#2B1030" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="2" y="4" width="70" height="9" rx="3" fill="#2B1030"/>
+        <path d="M24 20 V38 M37 20 V38 M50 20 V38" stroke="#2B1030" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="20" cy="50" r="7" fill="#2B1030"/><circle cx="54" cy="50" r="7" fill="#2B1030"/>
+      </svg>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <div style="{{leftCard}}">
+      <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase">Ola defends</span>
+      <span style="font-size: 14px; font-weight: 700; line-height: 1.3">A grandma with the best pierogi in the world. Every hundredth one is poisoned.</span>
+      <sc-if value="{{showTwist}}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 13px; font-weight: 800; line-height: 1.3; background: #2B1030; color: #FFC93C; border-radius: 10px; padding: 6px 8px; animation: slam 0.4s ease-out both">Twist: they're pregnant with your child.</span>
+      </sc-if>
+    </div>
+    <div style="{{rightCard}}">
+      <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase">Bartek defends</span>
+      <span style="font-size: 14px; font-weight: 700; line-height: 1.3">The club bouncer who wouldn't let you in.</span>
+      <sc-if value="{{showTwist}}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 13px; font-weight: 800; line-height: 1.3; background: #2B1030; color: #FFC93C; border-radius: 10px; padding: 6px 8px; animation: slam 0.4s 0.2s ease-out both">Twist: if they die, so does all the techno in the world.</span>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <sc-if value="{{phaseDefend}}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{twist}}" style="width: 100%; background: #2B1030; color: #FFF6EE; font-family: Rubik, sans-serif; font-size: 22px; font-weight: 800; padding: 20px; border: 0; border-radius: 22px; box-shadow: 0 6px 0 #FF5A1F; cursor: pointer">Plot twist</button>
+  </sc-if>
+  <sc-if value="{{phaseTwist}}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <button onClick="{{pickL}}" style="background: #FFC93C; color: #2B1030; font-family: Rubik, sans-serif; font-size: 18px; font-weight: 800; padding: 18px 6px; border: 3px solid #2B1030; border-radius: 22px; box-shadow: 0 6px 0 #2B1030; cursor: pointer">Flatten grandma</button>
+      <button onClick="{{pickR}}" style="background: #9ED8FF; color: #2B1030; font-family: Rubik, sans-serif; font-size: 18px; font-weight: 800; padding: 18px 6px; border: 3px solid #2B1030; border-radius: 22px; box-shadow: 0 6px 0 #2B1030; cursor: pointer">Flatten bouncer</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{phaseDone}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; gap: 12px; align-items: stretch">
+      <div style="flex-grow: 1; display: flex; align-items: center; background: #2B1030; color: #FFF6EE; border-radius: 22px; padding: 12px 16px; font-size: 17px; font-weight: 800; line-height: 1.25; animation: slam 0.4s 1.3s ease-out both">{{result}}</div>
+      <button onClick="{{reset}}" aria-label="Run it again" style="width: 64px; flex-shrink: 0; background: #FFF6EE; border: 3px solid #2B1030; border-radius: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B1030" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg>
+      </button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { phase: 'defend', pick: null, secs: 60 }; }
+  componentDidMount() { this.t = setInterval(() => this.setState((s) => (s.phase === 'defend' ? { secs: s.secs <= 0 ? 60 : s.secs - 1 } : null)), 1000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const { phase, pick, secs } = this.state;
+    const done = phase === 'done';
+    const face = (side, bg) => {
+      const hit = done && pick === side;
+      return 'width: 100px; height: 96px; transform-origin: 50% 90%;' +
+        (hit ? ' filter: grayscale(1); transform: rotate(' + (side === 'L' ? -80 : 80) + 'deg) scale(0.9); transition: all 0.3s 1.1s;' : ' animation: wobble 2.4s ease-in-out infinite;');
+    };
+    const splat = (side) => (done && pick === side
+      ? 'position: absolute; top: 30px; font-family: Shrikhand, serif; font-size: 22px; color: #FF5A1F; text-shadow: 2px 2px 0 #2B1030; background: #FFF6EE; border: 3px solid #2B1030; border-radius: 12px; padding: 0 6px; animation: splat 0.45s 1.15s ease-out both'
+      : 'display: none');
+    const card = (side, bg) => 'display: flex; flex-direction: column; gap: 6px; background: ' + bg + '; border: 3px solid #2B1030; border-radius: 20px; padding: 12px; transform: rotate(' + (side === 'L' ? -1.5 : 1.5) + 'deg);' + (done && pick === side ? ' opacity: 0.55; transition: opacity 0.3s 1.2s;' : '');
+    const pct = Math.round(secs / 60 * 100);
+    const trolleyBase = 'position: absolute; left: 131px; top: 222px; width: 74px; height: 68px;';
+    return {
+      secs: String(secs),
+      ringStyle: 'width: 54px; height: 54px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 4px solid #2B1030; display: flex; align-items: center; justify-content: center; background: conic-gradient(#FF5A1F 0 ' + pct + '%, #FFF6EE ' + pct + '% 100%)',
+      leverStyle: 'transform-origin: 226px 214px; transition: transform 0.25s; transform: rotate(' + (pick === 'L' ? -35 : pick === 'R' ? 35 : 0) + 'deg)',
+      trolleyStyle: trolleyBase + (done ? ' animation: go' + pick + ' 1.2s cubic-bezier(.5,0,.8,.6) forwards;' : ' animation: idle 1.2s ease-in-out infinite;'),
+      leftFace: face('L', '#FFC93C'), rightFace: face('R', '#9ED8FF'),
+      leftSplat: splat('L'), rightSplat: splat('R'),
+      leftCard: card('L', '#FFC93C'), rightCard: card('R', '#9ED8FF'),
+      showTwist: phase !== 'defend',
+      phaseDefend: phase === 'defend', phaseTwist: phase === 'twist', phaseDone: done,
+      result: pick === 'L' ? 'Grandma is pierogi now. Ola drinks 2, Bartek +1.' : 'No more techno. Ever. Bartek drinks 2, Ola +1.',
+      twist: () => this.setState({ phase: 'twist' }),
+      pickL: () => this.setState({ phase: 'done', pick: 'L' }),
+      pickR: () => this.setState({ phase: 'done', pick: 'R' }),
+      reset: () => this.setState({ phase: 'defend', pick: null, secs: 60 }),
+    };
+  }
+}
+</script>
+</body>
+</html>

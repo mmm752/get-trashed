@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get Trashed – truth or dare</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Rubik:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B1030}a:hover{color:#5E2A63}
+@keyframes dealA{0%{transform:translate(-120px,40px) rotate(-25deg);opacity:0}70%{transform:translate(6px,-4px) rotate(1deg);opacity:1}100%{transform:rotate(-1.5deg)}}
+@keyframes dealB{0%{transform:translate(120px,40px) rotate(25deg);opacity:0}70%{transform:translate(-6px,-4px) rotate(-3deg);opacity:1}100%{transform:rotate(-1.5deg)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 24px 32px; background: #F9B8D6; font-family: Rubik, sans-serif; color: #2B1030; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+    <span style="font-size: 15px; font-weight: 800; background: #FFF6EE; border: 3px solid #2B1030; border-radius: 999px; padding: 8px 12px">8/20</span>
+    <span style="font-size: 13px; font-weight: 700; background: #FFC93C; border: 3px solid #2B1030; border-radius: 12px; padding: 7px 10px; transform: rotate(-3deg); white-space: nowrap">Rule: no saying “yes”</span>
+    <span aria-label="30 seconds" style="width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; border: 4px solid #2B1030; background: #FFF6EE; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">30</span>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; overflow: hidden; border: 3px solid #2B1030"><svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true"><rect width="80" height="80" fill="#FFE07A"/><circle cx="40" cy="36" r="17" fill="#8D5B3C"/><path d="M8 82 Q40 50 72 82Z" fill="#8D5B3C"/><path d="M26 20 L30 9 L36 17 L40 7 L44 17 L50 9 L54 20 Z" fill="#FFC93C" stroke="#2B1030" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+    <span style="font-family: Shrikhand, serif; font-size: 32px; line-height: 1">Michał</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #FFF6EE; border: 3px solid #2B1030; border-radius: 20px; padding: 5px">
+    <button onClick="{{pickTruth}}" aria-pressed="{{truthPressed}}" style="{{truthStyle}}">Truth</button>
+    <button onClick="{{pickDare}}" aria-pressed="{{darePressed}}" style="{{dareStyle}}">Dare</button>
+  </div>
+
+  <div style="{{cardStyle}}">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: #2B1030; color: #FFF6EE; border-radius: 8px; padding: 4px 8px">{{kind}}</span>
+      <span aria-label="2 sips" style="display: flex; gap: 2px">
+        <svg width="20" height="22" viewBox="0 0 24 26" aria-hidden="true"><path d="M4 3h16l-2.5 20h-11z" fill="#FFF6EE" stroke="#2B1030" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <svg width="20" height="22" viewBox="0 0 24 26" aria-hidden="true"><path d="M4 3h16l-2.5 20h-11z" fill="#FFF6EE" stroke="#2B1030" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+    <p style="margin: 0; font-size: 27px; font-weight: 800; line-height: 1.2">{{text}}</p>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px">
+    <button style="display: flex; align-items: center; gap: 8px; background: #9ED8FF; border: 3px solid #2B1030; border-radius: 14px; padding: 8px 12px; font-family: Rubik, sans-serif; font-size: 15px; font-weight: 800; color: #2B1030; transform: rotate(-2deg); cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1030" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      Pass it on
+    </button>
+    <div style="flex-grow: 1"></div>
+    <img src="../../assets/mascot/side-eye.png" alt="Raccoon, judging" style="width: 70px; height: 69px; object-fit: contain">
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <a href="09-leaderboard.html" style="display: block; text-align: center; text-decoration: none; background: #C9F27A; color: #2B1030; font-size: 20px; font-weight: 800; padding: 18px 8px; border-radius: 22px; border: 3px solid #2B1030; box-shadow: 0 6px 0 #2B1030">Did it +1</a>
+    <a href="09-leaderboard.html" style="display: block; text-align: center; text-decoration: none; background: #2B1030; color: #FFF6EE; font-size: 20px; font-weight: 800; padding: 18px 8px; border-radius: 22px; border: 3px solid #2B1030; box-shadow: 0 6px 0 #FF5A1F">Drink 2</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'dare', n: 0 }; }
+  renderVals() {
+    const { mode, n } = this.state;
+    const seg = 'height: 52px; border: 0; border-radius: 15px; font-family: Shrikhand, serif; font-size: 22px; cursor: pointer; ';
+    const on = 'background: #2B1030; color: #FFF6EE;';
+    const off = 'background: transparent; color: #2B1030;';
+    const dare = mode === 'dare';
+    const anim = n === 0 ? '' : ' animation: ' + (dare ? 'dealB' : 'dealA') + ' 0.55s ease-out both;';
+    return {
+      kind: dare ? 'Dare' : 'Truth',
+      text: dare ? 'The group picks one emoji. You send it to your ex. No context, no follow-up.' : 'Read your last three Google searches out loud. No deleting.',
+      truthPressed: dare ? 'false' : 'true',
+      darePressed: dare ? 'true' : 'false',
+      truthStyle: seg + (dare ? off : on),
+      dareStyle: seg + (dare ? on : off),
+      cardStyle: 'display: flex; flex-direction: column; gap: 16px; border: 3px solid #2B1030; border-radius: 28px; padding: 22px; box-shadow: 0 8px 0 #2B1030; transform: rotate(-1.5deg); background: ' + (dare ? '#FF5A1F' : '#9ED8FF') + ';' + anim,
+      pickTruth: () => this.setState({ mode: 'truth', n: n + 1 }),
+      pickDare: () => this.setState({ mode: 'dare', n: n + 1 }),
+    };
+  }
+}
+</script>
+</body>
+</html>

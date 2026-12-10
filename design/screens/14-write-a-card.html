@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get Trashed – write a card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Rubik:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B1030}a:hover{color:#5E2A63}
+textarea::placeholder{color:#7A5C80}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 24px 32px; background: #F9B8D6; font-family: Rubik, sans-serif; color: #2B1030; display: flex; flex-direction: column; gap: 18px; position: relative">
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; padding-top: 8px">
+    <h1 style="margin: 0; font-family: Shrikhand, serif; font-weight: 400; font-size: 38px; line-height: 1; text-shadow: 4px 4px 0 #FF5A1F; transform: rotate(-3deg); transform-origin: left center">Your turn.<br>Make it hurt.</h1>
+    <img src="../../assets/mascot/hiccup.png" alt="Raccoon with hiccups" style="width: 64px; height: 58px; object-fit: contain; flex-shrink: 0">
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+    <sc-for list="{{games}}" as="g" hint-placeholder-count="4">
+      <button onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="{{g.style}}">{{g.label}}</button>
+    </sc-for>
+  </div>
+
+  <label style="display: flex; flex-direction: column; gap: 0">
+    <span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Your card</span>
+    <textarea placeholder="{{placeholder}}" style="height: 200px; box-sizing: border-box; resize: none; background: #FFF6EE; border: 3px solid #2B1030; border-radius: 24px; padding: 20px; font-family: Rubik, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.3; color: #2B1030; box-shadow: 0 6px 0 #2B1030; transform: rotate(-1deg); outline: none"></textarea>
+  </label>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px">
+    <div style="display: flex; gap: 6px" role="group" aria-label="Sips">
+      <sc-for list="{{sips}}" as="s" hint-placeholder-count="3">
+        <button onClick="{{s.pick}}" aria-label="{{s.label}}" style="width: 44px; height: 48px; padding: 0; border: 0; background: transparent; cursor: pointer">
+          <svg width="34" height="38" viewBox="0 0 24 26" aria-hidden="true"><path d="M4 3h16l-2.5 20h-11z" fill="{{s.fill}}" stroke="#2B1030" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        </button>
+      </sc-for>
+    </div>
+    <button onClick="{{toggleSpice}}" aria-pressed="{{spicyPressed}}" style="{{spiceStyle}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8 Q3 17 19 22 Q11 15 13 8 Z" fill="#E8282B" stroke="#2B1030" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 8.5 Q9 5 14 8.5 Q9 11 4 8.5 Z" fill="#3FAE4A" stroke="#2B1030" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 7 Q9 3.5 12.5 2" fill="none" stroke="#3FAE4A" stroke-width="2" stroke-linecap="round"/></svg>
+      {{spiceLabel}}
+    </button>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <a href="06-pass-the-phone.html" style="display: block; text-align: center; text-decoration: none; background: #2B1030; color: #FFF6EE; font-size: 22px; font-weight: 800; padding: 20px; border-radius: 22px; box-shadow: 0 6px 0 #FF5A1F">Into the deck</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { game: 'nhie', sips: 2, spicy: true }; }
+  renderVals() {
+    const { game, sips, spicy } = this.state;
+    const list = [
+      { id: 'truth', label: 'Truth', ph: 'What’s the worst thing you’ve ever…' },
+      { id: 'dare', label: 'Dare', ph: 'Call someone and…' },
+      { id: 'nhie', label: 'Never Have I Ever', ph: 'Never have I ever…' },
+      { id: 'wyr', label: 'Would You Rather', ph: 'Would you rather… or…' },
+    ];
+    const games = list.map((g) => ({
+      label: g.label, pressed: game === g.id ? 'true' : 'false',
+      style: 'min-height: 44px; padding: 8px 14px; border: 3px solid #2B1030; border-radius: 999px; font-family: Rubik, sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; ' + (game === g.id ? 'background: #2B1030; color: #FFF6EE;' : 'background: #FFF6EE; color: #2B1030;'),
+      pick: () => this.setState({ game: g.id }),
+    }));
+    const cur = list.find((g) => g.id === game);
+    return {
+      games, placeholder: cur.ph,
+      sips: [1, 2, 3].map((k) => ({ label: k + (k === 1 ? ' sip' : ' sips'), fill: k <= sips ? '#FF5A1F' : '#FFF6EE', pick: () => this.setState({ sips: k }) })),
+      spicyPressed: spicy ? 'true' : 'false',
+      spiceLabel: spicy ? 'Spicy' : 'Mild',
+      spiceStyle: 'display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border: 3px solid #2B1030; border-radius: 999px; font-family: Rubik, sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; color: #2B1030; background: ' + (spicy ? '#FFC93C' : '#FFF6EE'),
+      toggleSpice: () => this.setState({ spicy: !spicy }),
+    };
+  }
+}
+</script>
+</body>
+</html>

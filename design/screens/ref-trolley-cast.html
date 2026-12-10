@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get Trashed – trolley cast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Rubik:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B1030}a:hover{color:#5E2A63}
+</style>
+</helmet>
+<div style="width: 1400px; height: 1240px; box-sizing: border-box; padding: 48px; background: #2B1030; font-family: Rubik, sans-serif; color: #FFF6EE; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; align-items: baseline; gap: 20px">
+    <h1 style="margin: 0; font-family: Shrikhand, serif; font-weight: 400; font-size: 48px; line-height: 1; text-shadow: 3px 3px 0 #FF5A1F">Who's on the tracks</h1>
+    <span style="font-size: 18px; font-weight: 700; color: #F9B8D6">24 of 36 drawn</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px">
+    <sc-for list="{{cast}}" as="c" hint-placeholder-count="24">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <div style="width: 190px; height: 190px; display: flex; align-items: center; justify-content: center">
+          <img src="{{c.src}}" alt="{{c.name}}" style="max-width: 190px; max-height: 190px; object-fit: contain">
+        </div>
+        <span style="font-size: 15px; font-weight: 800; text-align: center">{{c.name}}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cast: [{"name": "Pierogi grandma", "src": "../../assets/trolley/grandma.png"}, {"name": "Forgetful scientist", "src": "../../assets/trolley/scientist.png"}, {"name": "Future dictator", "src": "../../assets/trolley/baby.png"}, {"name": "Club bouncer", "src": "../../assets/trolley/bouncer.png"}, {"name": "Undercover inspector", "src": "../../assets/trolley/inspector.png"}, {"name": "Live-streaming influencer", "src": "../../assets/trolley/influencer.png"}, {"name": "Drunk surgeon", "src": "../../assets/trolley/surgeon.png"}, {"name": "Arsonist firefighter", "src": "../../assets/trolley/firefighter.png"}, {"name": "Leaky priest", "src": "../../assets/trolley/priest.png"}, {"name": "Wonderwall guy", "src": "../../assets/trolley/guitar.png"}, {"name": "10,000-animals vegan", "src": "../../assets/trolley/vegan.png"}, {"name": "Train-video vigilante", "src": "../../assets/trolley/phonekiller.png"}, {"name": "Deutsche Bahn fixer", "src": "../../assets/trolley/railman.png"}, {"name": "Extra-meat kebab guy", "src": "../../assets/trolley/kebab.png"}, {"name": "Right flat-earther", "src": "../../assets/trolley/flatearth.png"}, {"name": "Deposit landlord", "src": "../../assets/trolley/landlord.png"}, {"name": "Changed ex", "src": "../../assets/trolley/ex.png"}, {"name": "Drunk therapist", "src": "../../assets/trolley/therapist.png"}, {"name": "Mom's 24-year-old", "src": "../../assets/trolley/momsbf.png"}, {"name": "Your better clone", "src": "../../assets/trolley/clone.png"}, {"name": "Future child, DJ", "src": "../../assets/trolley/djbaby.png"}, {"name": "Sunday driller", "src": "../../assets/trolley/neighbor.png"}, {"name": "Saw your search history", "src": "../../assets/trolley/history.png"}, {"name": "Dealer, 5 min away", "src": "../../assets/trolley/dealer.png"}] };
+  }
+}
+</script>
+</body>
+</html>
