@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { play } from '../sound';
 import { mascot } from '../assets';
 import { BackIcon } from '../components/Icons';
 import type { Action, Player } from '../game';
@@ -65,6 +66,7 @@ export function Selfie({ players, step, dispatch }: { players: Player[]; step: n
       fileInput.current?.click();
       return;
     }
+    play('shutter');
     keep(squareCrop(v, v.videoWidth, v.videoHeight, facing === 'user'));
   }
 

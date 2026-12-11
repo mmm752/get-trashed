@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { mascot } from '../assets';
-import { CardLabel, GameTop, Sips, WhoList, toggled } from '../components/GameBits';
+import { ByLine, CardLabel, GameTop, Sips, WhoList, toggled } from '../components/GameBits';
 import { draw, type Spice } from '../data';
 import type { Action, Player } from '../game';
 import { SecretGuess } from './SecretGuess';
@@ -39,6 +39,7 @@ function Classic({ players, round, rounds, card, dispatch }: Props & { card: Ret
     <div className="screen" style={{ background: 'var(--sky)' }}>
       <GameTop round={round} rounds={rounds} />
       <div className="game-card">
+        <ByLine card={card} />
         <div className="game-card-head">
           <CardLabel>Never have I ever</CardLabel>
           <Sips n={card.sips} fill="#FF5A1F" />

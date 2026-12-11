@@ -1,4 +1,5 @@
 import { useMemo, type CSSProperties } from 'react';
+import { useSound } from '../sound';
 import { mascot } from '../assets';
 import { Avatar } from '../components/Avatar';
 import { Confetti } from '../components/Confetti';
@@ -18,6 +19,8 @@ export function GameOver({ players, dispatch }: { players: Player[]; dispatch: (
   const order = useMemo(() => ranking(players), [players]);
   const loser = order[order.length - 1];
   const punishment = useMemo(() => randomPunishment(), []);
+  useSound('fanfare', 200);
+  useSound('trombone', 1100);
 
   return (
     <div className="screen over">

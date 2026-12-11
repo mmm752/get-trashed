@@ -1,6 +1,6 @@
 import { drawRule, drawSpecial, resetDecks, type Rule, type Special, type Spice } from './data';
 
-export type Screen = 'start' | 'players' | 'selfie' | 'doodle' | 'pick' | 'pass' | 'play' | 'rule' | 'board' | 'over';
+export type Screen = 'start' | 'players' | 'selfie' | 'doodle' | 'pick' | 'pass' | 'play' | 'rule' | 'write' | 'board' | 'over';
 export type GameId = 'tod' | 'wyr' | 'nhie' | 'mlt' | 'five';
 /** What was picked on the "Pick your poison" screen: one game, or a random one every round. */
 export type Choice = GameId | 'mix';
@@ -17,6 +17,9 @@ export const LIFELINE_NAMES: Record<LifelineKind, string> = {
 /** Every this many points wins a lifeline. Nobody holds more than MAX_LIFELINES. */
 export const POINTS_PER_LIFELINE = 3;
 export const MAX_LIFELINES = 3;
+/** Someone writes a card in round 5, then every WRITE_EVERY rounds. */
+const WRITE_FIRST = 5;
+const WRITE_EVERY = 8;
 const randomLifeline = (): LifelineKind => LIFELINES[Math.floor(Math.random() * LIFELINES.length)];
 
 export interface Player {
@@ -67,6 +70,8 @@ export interface State {
   rule: Rule | null;
   /** The round that opens with a new rule. */
   nextRuleAt: number;
+  /** The round that opens with someone writing a card. */
+  writeAt: number;
   /** This round is a special card instead of a game. */
   special: Special | null;
   /** Selfie and doodle steps: whose turn it is, and whose face each player draws on. */
@@ -82,6 +87,8 @@ export type Action =
   | { type: 'startGame'; choice: Choice }
   | { type: 'result'; deltas: Delta[]; nope?: boolean }
   | { type: 'useLifeline'; id: string; kind: LifelineKind }
+  | { type: 'wrote' }
+  | { type: 'ruleRead' }
   | { type: 'nextRound' }
   | { type: 'endGame' }
   | { type: 'startSetup' }
@@ -145,6 +152,7 @@ export function initialState(): State {
     last: null,
     rule: null,
     nextRuleAt: 3,
+    writeAt: WRITE_FIRST,
     special: null,
     setup: { step: 0, targets: [] },
   };
@@ -209,6 +217,7 @@ export function reducer(state: State, action: Action): State {
         last: null,
         rule: null,
         nextRuleAt: 3 + Math.floor(Math.random() * 2),
+        writeAt: WRITE_FIRST,
         special: null,
         screen: 'pass',
       };
@@ -267,12 +276,21 @@ export function reducer(state: State, action: Action): State {
         special,
         screen: 'pass',
       };
-      // BREAKING NEWS every few rounds.
+      // BREAKING NEWS every few rounds (the rule screen then leads on to writing, if it's that round too).
       if (round >= state.nextRuleAt && round < state.rounds) {
         const rule = drawRule(state.spice, state.rule);
         if (rule) return { ...next, rule, nextRuleAt: round + 3 + Math.floor(Math.random() * 3), screen: 'rule' };
       }
+      if (round === state.writeAt && round < state.rounds) return { ...next, screen: 'write' };
       return next;
+    }
+
+    case 'wrote':
+      return { ...state, writeAt: state.writeAt + WRITE_EVERY, screen: 'pass' };
+
+    case 'ruleRead': {
+      const write = state.round === state.writeAt && state.round < state.rounds;
+      return { ...state, screen: write ? 'write' : 'pass' };
     }
 
     case 'endGame':

@@ -1,0 +1,74 @@
+.write { gap: 16px; }
+.write-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.write-who { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+.write-title { font-size: 38px; line-height: 1; transform-origin: left center; }
+.write-raccoon { width: 64px; height: 58px; object-fit: contain; flex-shrink: 0; animation: bob 2.4s ease-in-out infinite; }
+
+.write-games { display: flex; flex-wrap: wrap; gap: 8px; }
+.write-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  transition: background 0.2s, color 0.2s, transform 0.45s var(--spring);
+  animation: sticker-in 0.4s var(--spring) both;
+}
+.write-games .write-chip:nth-child(1) { animation-delay: 0.15s; }
+.write-games .write-chip:nth-child(2) { animation-delay: 0.2s; }
+.write-games .write-chip:nth-child(3) { animation-delay: 0.25s; }
+.write-games .write-chip:nth-child(4) { animation-delay: 0.3s; }
+.write-games .write-chip:nth-child(5) { animation-delay: 0.35s; }
+.write-games .write-chip:nth-child(6) { animation-delay: 0.4s; }
+.write-chip[aria-pressed='true'] { background: var(--ink); color: var(--cream); }
+.write-chip:active:not(:disabled) { transform: scale(0.92); transition-duration: 0.07s; }
+.write-chip:disabled { cursor: default; }
+
+.write-card { position: relative; display: flex; }
+.write-card textarea {
+  width: 100%;
+  height: clamp(130px, 24dvh, 200px);
+  resize: none;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  padding: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  transform: rotate(-1deg);
+  outline: none;
+  animation: card-land 0.55s 0.2s cubic-bezier(0.2, 0.9, 0.35, 1.1) both;
+}
+.write-card textarea::placeholder { color: #7a5c80; }
+.write-card textarea:focus { box-shadow: 0 6px 0 var(--orange); }
+.write-hint {
+  position: absolute;
+  right: 14px;
+  bottom: -12px;
+  background: var(--hot);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 800;
+  transform: rotate(3deg);
+  animation: sticker-in 0.35s var(--spring) both;
+}
+
+.write-row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.write-sips { display: flex; gap: 6px; }
+.write-sips button { width: 44px; height: 48px; padding: 0; border: 0; background: transparent; transition: transform 0.45s var(--spring); }
+.write-sips button:active { transform: scale(0.85) rotate(-8deg); transition-duration: 0.07s; }
+
+.write-actions { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+.write-skip { padding-left: 18px; padding-right: 18px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

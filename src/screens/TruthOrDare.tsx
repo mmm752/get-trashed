@@ -1,11 +1,12 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { mascot } from '../assets';
-import { RuleSticker, useCountdown } from '../components/GameBits';
+import { ByLine, RuleSticker, useCountdown } from '../components/GameBits';
 import { Lifelines, TaskLine, newTask, taskDeltas, type Task } from '../components/Lifelines';
 import { Glass } from '../components/Icons';
 import { Reaction } from '../components/Reaction';
 import { draw, type Card, type Spice, type TodKind } from '../data';
 import type { Action, Player } from '../game';
+import { play } from '../sound';
 import './TruthOrDare.css';
 
 const SECONDS = 30;
@@ -35,6 +36,12 @@ export function TruthOrDare({
   // A new person gets a fresh 30 seconds.
   const left = useCountdown(!!card && !outcome, SECONDS, task.actor.id);
   const timeUp = !!card && left <= 0;
+  const second = Math.ceil(left);
+  useEffect(() => {
+    if (!card || outcome) return;
+    if (second === 0) play('ding');
+    else if (second <= 5) play('tick');
+  }, [second]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function choose(k: TodKind) {
     if (card) return;
@@ -90,6 +97,7 @@ export function TruthOrDare({
 
       {card && kind ? (
         <div className={`tod-card ${kind}`}>
+          <ByLine card={card} />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="tod-kind">{kind}</span>
             <span aria-label={`${card.sips} sips`} style={{ display: 'flex', gap: 2 }}>

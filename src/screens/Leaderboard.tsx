@@ -3,6 +3,7 @@ import { mascot } from '../assets';
 import { Avatar } from '../components/Avatar';
 import { Confetti } from '../components/Confetti';
 import { FlagIcon } from '../components/Icons';
+import { SoundToggle } from '../components/SoundToggle';
 import { pick } from '../data';
 import { ranking, type Action, type Player, type RoundResult } from '../game';
 import './Leaderboard.css';
@@ -109,9 +110,12 @@ export function Leaderboard({
           <br />
           round {round}
         </h1>
-        <button className="icon-btn" aria-label="End game" onClick={() => dispatch({ type: 'endGame' })}>
-          <FlagIcon />
-        </button>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <SoundToggle />
+          <button className="icon-btn" aria-label="End game" onClick={() => dispatch({ type: 'endGame' })}>
+            <FlagIcon />
+          </button>
+        </div>
       </div>
 
       <div className="board-verdict">

@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { mascot } from '../assets';
-import { CardLabel, GameTop, OnThree, Sips, WhoList, toggled } from '../components/GameBits';
+import { ByLine, CardLabel, GameTop, OnThree, Sips, WhoList, toggled } from '../components/GameBits';
 import type { Card } from '../data';
 import type { Action, Delta, Player } from '../game';
 import './SecretGuess.css';
@@ -122,6 +122,7 @@ export function SecretGuess({
     <div className="screen guess">
       <GameTop round={round} rounds={rounds} />
       <div className="game-card">
+        <ByLine card={card} />
         <div className="game-card-head">
           <CardLabel bg={labelBg} color="#2B1030">
             {label}

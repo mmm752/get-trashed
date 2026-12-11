@@ -134,3 +134,20 @@
   box-shadow: 0 3px 0 var(--ink);
   animation: sticker-in 0.45s 0.3s var(--spring) both;
 }
+
+.game-card, .tod-card { position: relative; }
+.tod-card .byline { top: 19px; right: 84px; }
+.byline {
+  position: absolute;
+  top: -15px;
+  right: 22px;
+  background: var(--lime);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 2px 9px;
+  font-size: 13px;
+  font-weight: 800;
+  --rot: 4deg;
+  animation: sticker-in 0.4s 0.5s var(--spring) both;
+}

@@ -10,6 +10,8 @@ export interface Card {
   text: string;
   level: Spice;
   sips: number;
+  /** A card a player wrote during a game. */
+  author?: string;
 }
 
 const DEFAULT_SIPS: Record<Spice, number> = { mild: 1, spicy: 2, unhinged: 3 };
@@ -29,6 +31,72 @@ const pools: Record<Deck, Card[]> = {
   most_likely: asCards(cards.most_likely),
   five_seconds: asCards(cards.five_seconds),
 };
+
+/* ---------- cards written by players ---------- */
+
+const CUSTOM_KEY = 'get-trashed:cards';
+
+interface SavedCard extends Card {
+  deck: Deck;
+}
+
+function loadCustom(): SavedCard[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(CUSTOM_KEY) ?? '[]') as SavedCard[];
+    return Array.isArray(list) ? list.filter((c) => c && typeof c.text === 'string' && c.deck in pools) : [];
+  } catch {
+    return [];
+  }
+}
+
+const custom = loadCustom();
+for (const c of custom) pools[c.deck].push({ text: c.text, level: c.level, sips: c.sips, author: c.author });
+
+/** Put a player's card in the deck: saved on this phone, and it shows up soon in this game. */
+export function addCard(deck: Deck, card: Card) {
+  pools[deck].push(card);
+  custom.push({ ...card, deck });
+  try {
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom));
+  } catch {
+    /* storage full or blocked: it still plays this session */
+  }
+  const pile = piles.get(`${deck}:${card.level}`);
+  // Cards are drawn from the end of a pile: slip it in near the end.
+  if (pile) pile.splice(Math.max(0, pile.length - Math.floor(Math.random() * 3)), 0, card);
+}
+
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const strip = (t: string, start: RegExp) => t.trim().replace(start, '').replace(/[.?!…\s]+$/, '').trim();
+
+/** Tidy what a player typed so it reads like the other cards in that game. */
+export function tidyCard(deck: Deck, raw: string): string {
+  const t = raw.replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  switch (deck) {
+    case 'nhie': {
+      const body = strip(t, /^never\s+have\s+i\s+ever\b[\s,.…]*/i);
+      return body ? `Never have I ever ${body}.` : '';
+    }
+    case 'wyr': {
+      const body = strip(t, /^would\s+you\s+rather\b[\s,.…]*/i);
+      return body ? `Would you rather ${body}?` : '';
+    }
+    case 'most_likely': {
+      const body = strip(t, /^(who('|’)?s|who\s+is)?\s*most\s+likely\s+to\b[\s,.…]*/i);
+      return body ? `Who's most likely to ${body}?` : '';
+    }
+    case 'five_seconds': {
+      const body = strip(t, /^name\s+(3|three)\b[\s,.…]*/i);
+      return body ? `Name 3 ${body}` : '';
+    }
+    default: {
+      // Truths ask, dares tell.
+      const end = /[.?!…]$/.test(t) ? '' : deck === 'truth' ? '?' : '.';
+      return cap(t) + end;
+    }
+  }
+}
 
 const punishments: string[] = (cards as { punishments?: { text: string }[] }).punishments?.map((p) => p.text) ?? [];
 
@@ -75,6 +143,12 @@ export function draw(kind: Deck, spice: Spice): Card {
   // A pile with no cards at this level (Most Likely To has no unhinged ones): step down to the next level that has some.
   while (!pools[kind].some((c) => c.level === level) && level !== 'mild') level = LEVELS[LEVELS.indexOf(level) - 1];
   if (!pools[kind].some((c) => c.level === level)) level = pools[kind][0].level;
+  // A tiny pile (say, one player-written card at a level the game has none of) plays once, then steps down.
+  while (level !== 'mild' && piles.get(`${kind}:${level}`)?.length === 0 && pools[kind].filter((c) => c.level === level).length < 5) {
+    const lower = LEVELS.slice(0, LEVELS.indexOf(level)).reverse().find((l) => pools[kind].some((c) => c.level === l));
+    if (!lower) break;
+    level = lower;
+  }
   const key = `${kind}:${level}`;
   let pile = piles.get(key);
   if (!pile || pile.length === 0) {

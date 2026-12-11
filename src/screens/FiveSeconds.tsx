@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { mascot } from '../assets';
-import { CardLabel, RuleSticker, useCountdown } from '../components/GameBits';
+import { ByLine, CardLabel, RuleSticker, useCountdown } from '../components/GameBits';
 import { Lifelines, TaskLine, newTask, taskDeltas, type Task } from '../components/Lifelines';
 import { Reaction } from '../components/Reaction';
 import { draw, type Spice } from '../data';
 import type { Action, Player } from '../game';
+import { play } from '../sound';
 import './FiveSeconds.css';
 
 const FUSE = 5;
@@ -36,8 +37,19 @@ export function FiveSeconds({
 
   // Shake the phone a little when it blows up.
   useEffect(() => {
-    if (boom) navigator.vibrate?.(300);
+    if (boom) {
+      navigator.vibrate?.(300);
+      play('boom');
+    }
   }, [boom]);
+  useEffect(() => {
+    if (defused) play('ding');
+  }, [defused]);
+  // Tick, tick, tick.
+  const second = Math.ceil(left);
+  useEffect(() => {
+    if (lit && !all && second > 0 && !outcome) play('tick');
+  }, [lit, second]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function finish(o: 'did' | 'drank') {
     if (outcome) return;
@@ -60,6 +72,7 @@ export function FiveSeconds({
       </div>
 
       <div className="game-card five-card">
+        <ByLine card={card} />
         <div>
           <CardLabel bg="#D9B8FF" color="#2B1030">
             Name 3

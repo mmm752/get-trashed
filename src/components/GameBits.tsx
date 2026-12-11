@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import type { Rule } from '../data';
+import type { Card, Rule } from '../data';
+import { play } from '../sound';
 import type { Player } from '../game';
 import { Avatar } from './Avatar';
 import { Glass } from './Icons';
@@ -7,6 +8,12 @@ import './GameBits.css';
 
 /** The house rule in force; App provides it, the game screens show it as a sticker. */
 export const RuleContext = createContext<Rule | null>(null);
+
+/** A sticker on cards a player wrote. */
+export function ByLine({ card }: { card: Card }) {
+  if (!card.author) return null;
+  return <span className="byline">by {card.author}</span>;
+}
 
 export function RuleSticker() {
   const rule = useContext(RuleContext);
@@ -98,6 +105,7 @@ export function OnThree({ word = 'Now!', onDone }: { word?: string; onDone: () =
   const [n, setN] = useState(3);
   useEffect(() => {
     if (n < 0) return;
+    play(n === 0 ? 'ding' : 'tick');
     const t = window.setTimeout(() => (n === 0 ? onDone() : setN(n - 1)), n === 0 ? 900 : 800);
     return () => window.clearTimeout(t);
   }, [n, onDone]);

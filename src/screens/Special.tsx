@@ -5,6 +5,7 @@ import { GameTop, Sips, WhoList, toggled } from '../components/GameBits';
 import { Reaction } from '../components/Reaction';
 import type { Special as SpecialCard } from '../data';
 import type { Action, Player } from '../game';
+import { useSound } from '../sound';
 import './Special.css';
 
 const REACTION_MS = 950;
@@ -27,6 +28,7 @@ export function Special({
 }) {
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [done, setDone] = useState(false);
+  useSound('ding', 150);
 
   // Who drinks without anyone choosing. Ties all drink.
   const fixed = useMemo(() => {

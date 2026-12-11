@@ -27,7 +27,7 @@ body {
   user-select: none;
   -webkit-text-size-adjust: 100%;
 }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 img { -webkit-user-drag: none; }
 

@@ -2,11 +2,13 @@ import type { CSSProperties } from 'react';
 import { mascot } from '../assets';
 import { RULES_NOTE, type Rule } from '../data';
 import type { Action } from '../game';
+import { useSound } from '../sound';
 import './NewRule.css';
 
 const TICKER = 'BREAKING NEWS ★ '.repeat(4);
 
 export function NewRule({ rule, dispatch }: { rule: Rule; dispatch: (a: Action) => void }) {
+  useSound('siren', 150);
   return (
     <div className="screen new-rule">
       <div className="ticker" aria-hidden="true">
@@ -36,7 +38,7 @@ export function NewRule({ rule, dispatch }: { rule: Rule; dispatch: (a: Action) 
 
       <div style={{ flexGrow: 1 }} />
 
-      <button className="btn btn-orange" style={{ border: 0, '--sh': '#FFC93C' } as CSSProperties} onClick={() => dispatch({ type: 'go', screen: 'pass' })}>
+      <button className="btn btn-orange" style={{ border: 0, '--sh': '#FFC93C' } as CSSProperties} onClick={() => dispatch({ type: 'ruleRead' })}>
         Fine.
       </button>
     </div>

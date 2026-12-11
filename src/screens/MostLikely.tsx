@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { mascot } from '../assets';
-import { CardLabel, GameTop, OnThree, Sips, WhoList, toggled } from '../components/GameBits';
+import { ByLine, CardLabel, GameTop, OnThree, Sips, WhoList, toggled } from '../components/GameBits';
 import { draw, type Spice } from '../data';
 import type { Action, Player } from '../game';
 
@@ -16,6 +16,7 @@ export function MostLikely({ players, round, rounds, spice, dispatch }: { player
       <GameTop round={round} rounds={rounds} />
       {phase !== 'pick' && (
         <div className="game-card">
+          <ByLine card={card} />
           <div className="game-card-head">
             <CardLabel>Most likely to</CardLabel>
             <Sips n={card.sips} fill="#FF5A1F" />

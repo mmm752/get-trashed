@@ -16,6 +16,7 @@ import { MostLikely } from './screens/MostLikely';
 import { FiveSeconds } from './screens/FiveSeconds';
 import { NewRule } from './screens/NewRule';
 import { Special } from './screens/Special';
+import { WriteCard } from './screens/WriteCard';
 import { RuleContext } from './components/GameBits';
 import type { GameId } from './game';
 
@@ -29,6 +30,7 @@ const THEME: Record<Screen, string> = {
   pass: '#FF5A1F',
   play: '#F9B8D6',
   rule: '#2B1030',
+  write: '#F9B8D6',
   board: '#2B1030',
   over: '#FFC93C',
 };
@@ -92,6 +94,10 @@ export default function App() {
     case 'rule':
       key = `rule-${round}`;
       node = state.rule && <NewRule rule={state.rule} dispatch={dispatch} />;
+      break;
+    case 'write':
+      key = `write-${round}`;
+      node = <WriteCard writer={previous} spice={state.spice} dispatch={dispatch} />;
       break;
     case 'board':
       key = `board-${round}`;

@@ -17,11 +17,14 @@ import './styles.css';
 
 import App from './App';
 import { preloadMascot } from './assets';
+import { soundOnTaps, unlockAudio } from './sound';
 
 // iOS only shows :active (button squish) when a touch listener exists.
 document.addEventListener('touchstart', () => {}, { passive: true });
 
 preloadMascot();
+unlockAudio();
+soundOnTaps();
 // Offline cache. Some places (like an embedded preview) forbid service workers: then the app just runs online.
 try {
   if ('serviceWorker' in navigator) registerSW({ immediate: true, onRegisterError: () => {} });
