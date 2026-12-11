@@ -3,6 +3,8 @@ import cards from '../content/cards.json';
 
 export type Spice = 'mild' | 'spicy' | 'unhinged';
 export type TodKind = 'truth' | 'dare';
+/** Card piles, named as in content/cards.json. */
+export type Deck = TodKind | 'wyr' | 'nhie' | 'most_likely' | 'five_seconds';
 
 export interface Card {
   text: string;
@@ -19,9 +21,13 @@ function asCards(list: { text: string; level?: string; sips?: number }[]): Card[
   });
 }
 
-const pools: Record<TodKind, Card[]> = {
+const pools: Record<Deck, Card[]> = {
   truth: asCards(cards.truth),
   dare: asCards(cards.dare),
+  wyr: asCards(cards.wyr),
+  nhie: asCards(cards.nhie),
+  most_likely: asCards(cards.most_likely),
+  five_seconds: asCards(cards.five_seconds),
 };
 
 const punishments: string[] = (cards as { punishments?: { text: string }[] }).punishments?.map((p) => p.text) ?? [];
@@ -62,9 +68,13 @@ function pickLevel(spice: Spice): Spice {
   return spice;
 }
 
-export function drawTod(kind: TodKind, spice: Spice): Card {
+const LEVELS: Spice[] = ['mild', 'spicy', 'unhinged'];
+
+export function draw(kind: Deck, spice: Spice): Card {
   let level = pickLevel(spice);
-  if (!pools[kind].some((c) => c.level === level)) level = 'mild';
+  // A pile with no cards at this level (Most Likely To has no unhinged ones): step down to the next level that has some.
+  while (!pools[kind].some((c) => c.level === level) && level !== 'mild') level = LEVELS[LEVELS.indexOf(level) - 1];
+  if (!pools[kind].some((c) => c.level === level)) level = pools[kind][0].level;
   const key = `${kind}:${level}`;
   let pile = piles.get(key);
   if (!pile || pile.length === 0) {
@@ -81,4 +91,13 @@ export function randomPunishment(): string {
 
 export function pick<T>(list: T[]): T {
   return list[Math.floor(Math.random() * list.length)];
+}
+
+/** "Would you rather A or B?" → ["A", "B"]. Falls back to the whole question if it can't be split. */
+export function splitRather(text: string): [string, string] | null {
+  const body = text.replace(/^would you rather\s+/i, '').replace(/\?\s*$/, '').trim();
+  const parts = /,\s+or\s+/i.test(body) ? body.split(/,\s+or\s+/i) : body.split(/\s+or\s+/i);
+  if (parts.length !== 2) return null;
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  return [cap(parts[0].trim()), cap(parts[1].trim())];
 }

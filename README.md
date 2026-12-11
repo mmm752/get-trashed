@@ -9,7 +9,7 @@ A party game app: one phone passed around the table, a deadpan drunk raccoon, an
 
 ## The app
 
-Playable so far: start screen, players, selfies (or a raccoon), 30 seconds to doodle on a random friend's selfie (the doodles become everyone's avatars), pick a game (Truth or Dare for now) with the spice level, pass the phone, Truth or Dare with sips, points and a 30-second timer, leaderboard after every round, game over with a podium and a punishment for last place.
+Playable so far: start screen, players, selfies (or a raccoon), 30 seconds to doodle on a random friend's selfie (the doodles become everyone's avatars), pick a game with the spice level (Truth or Dare, Would You Rather, Never Have I Ever, Most Likely To, 5 Seconds, or Mix it up for a random game each round), pass the phone, sips and points, leaderboard after every round, game over with a podium and a punishment for last place.
 
 - `src/` — the app (React + TypeScript, plain CSS). One file per screen in `src/screens/`.
 - `content/cards.json` — the app reads every card from here, including the last-place `punishments`.

@@ -1,7 +1,10 @@
 import { resetDecks, type Spice } from './data';
 
-export type Screen = 'start' | 'players' | 'selfie' | 'doodle' | 'pick' | 'pass' | 'tod' | 'board' | 'over';
-export type GameId = 'tod';
+export type Screen = 'start' | 'players' | 'selfie' | 'doodle' | 'pick' | 'pass' | 'play' | 'board' | 'over';
+export type GameId = 'tod' | 'wyr' | 'nhie' | 'mlt' | 'five';
+/** What was picked on the "Pick your poison" screen: one game, or a random one every round. */
+export type Choice = GameId | 'mix';
+export const GAMES: GameId[] = ['tod', 'wyr', 'nhie', 'mlt', 'five'];
 
 export interface Player {
   id: string;
@@ -15,10 +18,18 @@ export interface Player {
   avatar?: string;
 }
 
-export interface RoundResult {
-  playerId: string;
-  outcome: 'did' | 'drank';
+/** What a round did to one player. */
+export interface Delta {
+  id: string;
+  points: number;
   sips: number;
+}
+
+export interface RoundResult {
+  /** Whose turn it was. */
+  turnId: string;
+  game: GameId;
+  deltas: Delta[];
 }
 
 export interface State {
@@ -28,7 +39,9 @@ export interface State {
   round: number;
   turn: number;
   spice: Spice;
-  game: GameId | null;
+  choice: Choice | null;
+  /** The game played this round (with "Mix it up" it changes every round). */
+  current: GameId;
   /** Scores before the last round, to animate the leaderboard from. */
   before: Record<string, number>;
   last: RoundResult | null;
@@ -42,8 +55,8 @@ export type Action =
   | { type: 'removePlayer'; id: string }
   | { type: 'setRounds'; rounds: number }
   | { type: 'setSpice'; spice: Spice }
-  | { type: 'startGame'; game: GameId }
-  | { type: 'result'; outcome: 'did' | 'drank'; sips: number }
+  | { type: 'startGame'; choice: Choice }
+  | { type: 'result'; deltas: Delta[] }
   | { type: 'nextRound' }
   | { type: 'endGame' }
   | { type: 'startSetup' }
@@ -101,11 +114,19 @@ export function initialState(): State {
     round: 1,
     turn: 0,
     spice: saved.spice ?? 'spicy',
-    game: null,
+    choice: null,
+    current: 'tod',
     before: {},
     last: null,
     setup: { step: 0, targets: [] },
   };
+}
+
+/** The game for the next round. "Mix it up" never deals the same game twice in a row. */
+function gameFor(choice: Choice, previous: GameId | null): GameId {
+  if (choice !== 'mix') return choice;
+  const options = GAMES.filter((g) => g !== previous);
+  return options[Math.floor(Math.random() * options.length)];
 }
 
 /** Everyone gets someone else's face: shuffle until nobody has their own. */
@@ -151,7 +172,8 @@ export function reducer(state: State, action: Action): State {
       resetDecks();
       return {
         ...state,
-        game: action.game,
+        choice: action.choice,
+        current: gameFor(action.choice, null),
         round: 1,
         turn: Math.floor(Math.random() * state.players.length),
         players: state.players.map((p) => ({ ...p, score: 0, sips: 0 })),
@@ -161,20 +183,18 @@ export function reducer(state: State, action: Action): State {
       };
 
     case 'result': {
-      const current = state.players[state.turn];
+      const current = state.players[state.turn % state.players.length];
       const before = Object.fromEntries(state.players.map((p) => [p.id, p.score]));
-      const players = state.players.map((p) =>
-        p.id !== current.id
-          ? p
-          : action.outcome === 'did'
-            ? { ...p, score: p.score + 1 }
-            : { ...p, sips: p.sips + action.sips },
-      );
+      const players = state.players.map((p) => {
+        const d = action.deltas.filter((x) => x.id === p.id);
+        if (d.length === 0) return p;
+        return { ...p, score: p.score + d.reduce((n, x) => n + x.points, 0), sips: p.sips + d.reduce((n, x) => n + x.sips, 0) };
+      });
       return {
         ...state,
         players,
         before,
-        last: { playerId: current.id, outcome: action.outcome, sips: action.sips },
+        last: { turnId: current.id, game: state.current, deltas: action.deltas.filter((d) => d.points || d.sips) },
         screen: 'board',
       };
     }
@@ -185,6 +205,7 @@ export function reducer(state: State, action: Action): State {
         ...state,
         round: state.round + 1,
         turn: (state.turn + 1) % state.players.length,
+        current: gameFor(state.choice ?? 'tod', state.current),
         screen: 'pass',
       };
 

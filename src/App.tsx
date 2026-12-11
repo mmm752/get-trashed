@@ -10,6 +10,11 @@ import { Selfie } from './screens/Selfie';
 import { Doodle } from './screens/Doodle';
 import { Start } from './screens/Start';
 import { TruthOrDare } from './screens/TruthOrDare';
+import { WouldYouRather } from './screens/WouldYouRather';
+import { NeverHaveIEver } from './screens/NeverHaveIEver';
+import { MostLikely } from './screens/MostLikely';
+import { FiveSeconds } from './screens/FiveSeconds';
+import type { GameId } from './game';
 
 // Phone status-bar colour follows the screen's background.
 const THEME: Record<Screen, string> = {
@@ -19,10 +24,12 @@ const THEME: Record<Screen, string> = {
   doodle: '#FFC93C',
   pick: '#F9B8D6',
   pass: '#FF5A1F',
-  tod: '#F9B8D6',
+  play: '#F9B8D6',
   board: '#2B1030',
   over: '#FFC93C',
 };
+
+const PLAY_THEME: Record<GameId, string> = { tod: '#F9B8D6', wyr: '#F9B8D6', nhie: '#9ED8FF', mlt: '#C9F27A', five: '#D9B8FF' };
 
 export default function App() {
   const [state, dispatch] = useReducer(reducer, undefined, initialState);
@@ -31,8 +38,8 @@ export default function App() {
   useEffect(() => save(state), [state.players, state.rounds, state.spice]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME[screen]);
-  }, [screen]);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', screen === 'play' ? PLAY_THEME[state.current] : THEME[screen]);
+  }, [screen, state.current]);
 
   // If players were removed mid-game, never point at a missing player.
   const current = players[turn % Math.max(1, players.length)];
@@ -59,10 +66,18 @@ export default function App() {
       key = `pass-${round}`;
       node = <Pass player={current} others={players.filter((p) => p.id !== current.id)} round={round} rounds={rounds} dispatch={dispatch} />;
       break;
-    case 'tod':
-      key = `tod-${round}`;
-      node = <TruthOrDare player={current} round={round} rounds={rounds} spice={state.spice} dispatch={dispatch} />;
+    case 'play': {
+      key = `play-${round}`;
+      const others = players.filter((p) => p.id !== current.id);
+      const common = { round, rounds, spice: state.spice, dispatch };
+      const game: GameId = state.current;
+      if (game === 'tod') node = <TruthOrDare player={current} {...common} />;
+      if (game === 'wyr') node = <WouldYouRather player={current} others={others} {...common} />;
+      if (game === 'nhie') node = <NeverHaveIEver player={current} players={players} others={others} {...common} />;
+      if (game === 'mlt') node = <MostLikely players={players} {...common} />;
+      if (game === 'five') node = <FiveSeconds player={current} {...common} />;
       break;
+    }
     case 'board':
       key = `board-${round}`;
       node = <Leaderboard players={players} before={state.before} last={state.last} round={round} rounds={rounds} dispatch={dispatch} />;

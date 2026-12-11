@@ -9,24 +9,46 @@ import './Leaderboard.css';
 
 const BAR_COLORS = ['#FF5A1F', '#F9B8D6', '#9ED8FF', '#C9F27A', '#D9B8FF', '#FF8FC7'];
 
+const sipWord = (n: number) => (n === 1 ? 'a sip' : `${n} sips`);
+
 /** The raccoon's one-line verdict on the round. */
 function comment(players: Player[], order: Player[], last: RoundResult | null, moved: Record<string, number>): string {
-  const who = players.find((p) => p.id === last?.playerId);
   const leader = order[0];
   const bottom = order[order.length - 1];
-  if (!who || !last) return `${leader.name} is winning. Somehow.`;
-  if (last.outcome === 'drank') {
-    return pick([
-      `${who.name} is… hydrating.`,
-      `${who.name} chose the drink. Respect, sort of.`,
-      `${who.name} took ${last.sips === 1 ? 'a sip' : `${last.sips} sips`} instead. Coward. Hydrated coward.`,
-      `${who.name}: zero points, some sips. A plan.`,
-    ]);
+  if (!last) return `${leader.name} is winning. Somehow.`;
+  const name = (id: string) => players.find((p) => p.id === id)?.name ?? '';
+  const winners = last.deltas.filter((d) => d.points > 0).map((d) => name(d.id));
+  const drinkers = last.deltas.filter((d) => d.sips > 0);
+  const climber = [...order].sort((a, b) => (moved[b.id] ?? 0) - (moved[a.id] ?? 0))[0];
+  const climbed = (moved[climber.id] ?? 0) > 0;
+
+  // Nobody scored, nobody drank.
+  if (winners.length === 0 && drinkers.length === 0) return pick(['Nothing happened. Suspicious.', 'Saints, all of you. Sure.']);
+
+  // Only drinking.
+  if (winners.length === 0) {
+    if (drinkers.length === 1) {
+      const d = drinkers[0];
+      return pick([
+        `${name(d.id)} is… hydrating.`,
+        `${name(d.id)} took ${sipWord(d.sips)}. Coward. Hydrated coward.`,
+        `${name(d.id)}: zero points, some sips. A plan.`,
+      ]);
+    }
+    if (drinkers.length >= players.length - 1) return pick(['Everyone drinks. Healthy.', 'A group effort. In drinking.']);
+    return `${drinkers.map((d) => name(d.id)).join(', ')}. Bottoms up.`;
   }
-  const rest = bottom.id !== who.id ? ` ${bottom.name} is… hydrating.` : '';
-  if (leader.id === who.id && (moved[who.id] ?? 0) > 0) return `${who.name} takes the lead. Unbearable now.`;
-  if ((moved[who.id] ?? 0) > 0) return `${who.name} is climbing.${rest}`;
-  return pick([`${who.name} did it. Fine.`, `${who.name} did it. Nobody clapped.`, `${who.name} +1. Don't let it go to your head.`]);
+
+  // Someone scored.
+  if (climbed && climber.id === leader.id) return `${climber.name} takes the lead. Unbearable now.`;
+  const thirsty = drinkers.length > 0 ? ` ${drinkers.length === 1 ? name(drinkers[0].id) : 'The rest'} ${drinkers.length === 1 ? 'is' : 'are'}… hydrating.` : '';
+  if (climbed) return `${climber.name} is climbing.${thirsty}`;
+  if (winners.length === 1) {
+    const w = winners[0];
+    if (thirsty) return `${w} +1.${thirsty}`;
+    return pick([`${w} did it. Fine.`, `${w} did it. Nobody clapped.`, `${w} +1. Don't let it go to your head.`, bottom.name !== w ? `${w} +1. ${bottom.name} is… hydrating.` : `${w} +1.`]);
+  }
+  return `${winners.join(', ')} called it.${thirsty}`;
 }
 
 export function Leaderboard({
@@ -68,7 +90,7 @@ export function Leaderboard({
   const maxBefore = Math.max(1, ...players.map((p) => before[p.id] ?? p.score));
   const leaderHasPoints = order[0].score > 0;
   const isLast = round >= rounds;
-  const drank = last?.outcome === 'drank';
+  const drank = !!last && last.deltas.some((d) => d.sips > 0) && !last.deltas.some((d) => d.points > 0);
 
   return (
     <div className="screen board">
@@ -101,7 +123,7 @@ export function Leaderboard({
           const first = pos === 0 && score > 0;
           const lastPlace = pos === n - 1 && n > 1;
           const up = moved[p.id] ?? 0;
-          const sippedNow = last?.playerId === p.id && last.outcome === 'drank';
+          const sippedNow = last?.deltas.find((d) => d.id === p.id && d.sips > 0)?.sips ?? 0;
           return (
             <div
               key={p.id}
@@ -115,7 +137,7 @@ export function Leaderboard({
                   {p.name}
                   {settled && up > 0 && <span className="row-move up">▲{up}</span>}
                   {settled && up < 0 && <span className="row-move down">▼{-up}</span>}
-                  {sippedNow && <span className="row-move drinks">drinks {last.sips}</span>}
+                  {sippedNow > 0 && <span className="row-move drinks">drinks {sippedNow}</span>}
                 </span>
                 <div className="bar">
                   <div style={{ width: `${Math.max(width, score > 0 ? 6 : 0)}%` }} />

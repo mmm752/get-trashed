@@ -1,0 +1,63 @@
+.five { background: var(--lavender); }
+.five.exploded { animation: shake 0.45s ease-in-out; }
+.five-card { padding: 20px; gap: 12px; }
+
+.bomb-zone { flex-grow: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.bomb {
+  --size: min(230px, 30dvh);
+  position: relative;
+  width: var(--size);
+  height: calc(var(--size) * 240 / 230);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transition: transform 0.45s var(--spring);
+  touch-action: manipulation;
+}
+.bomb:active:not(:disabled) { transform: scale(0.92); transition-duration: 0.07s; }
+.bomb:disabled { cursor: default; }
+.bomb > svg:first-child { display: block; width: 100%; height: 100%; }
+.bomb:not(.lit) > svg:first-child { animation: bob 2s ease-in-out infinite; }
+.bomb.lit > svg:first-child { animation: bomb-tick 1s ease-in-out infinite; transform-origin: 50% 60%; }
+.spark { position: absolute; left: 77%; top: 6%; width: 17%; height: auto; animation: spark 0.3s linear infinite; }
+.bomb-num {
+  position: absolute;
+  left: 10%;
+  top: 23%;
+  width: 77%;
+  height: 73%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: calc(var(--size) * 0.42);
+  color: var(--cream);
+  pointer-events: none;
+  animation: num-pop 0.4s var(--spring) both;
+}
+.bomb:not(.lit) .bomb-num { font-size: calc(var(--size) * 0.24); animation: none; }
+@keyframes spark { 0%, 100% { transform: scale(0.7) rotate(0deg); } 50% { transform: scale(1.3) rotate(40deg); } }
+@keyframes bomb-tick { 0% { transform: scale(1); } 20% { transform: scale(1.08) rotate(-3deg); } 40% { transform: scale(1) rotate(2deg); } 100% { transform: scale(1); } }
+@keyframes num-pop { from { transform: scale(1.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.boom { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.boom span { font-family: var(--display); font-size: 72px; color: var(--orange); text-shadow: 4px 4px 0 var(--ink); animation: boom-in 0.5s ease-out both; }
+.boom.defused span { font-size: 56px; color: var(--lime); }
+.boom img { width: min(120px, 16dvh); aspect-ratio: 1; object-fit: contain; animation: sticker-in 0.45s 0.2s var(--spring) both; }
+@keyframes boom-in { 0% { transform: scale(0.3); opacity: 0; } 40% { transform: scale(1.3) rotate(-6deg); opacity: 1; } 100% { transform: scale(1) rotate(-4deg); } }
+
+.ticks { display: flex; justify-content: center; gap: 14px; }
+.tick {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  font-family: var(--display);
+  font-size: 22px;
+  transition: transform 0.45s var(--spring), background 0.15s, color 0.15s;
+  touch-action: manipulation;
+}
+.tick.on { background: var(--ink); color: var(--lime); transform: rotate(-8deg) scale(1.08); }
+.tick:active:not(:disabled) { transform: scale(0.85); transition-duration: 0.07s; }
+.tick:disabled { opacity: 0.45; cursor: default; }

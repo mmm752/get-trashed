@@ -3,7 +3,7 @@ import { mascot } from '../assets';
 import { Avatar } from '../components/Avatar';
 import { Glass } from '../components/Icons';
 import { Reaction } from '../components/Reaction';
-import { drawTod, type Card, type Spice, type TodKind } from '../data';
+import { draw, type Card, type Spice, type TodKind } from '../data';
 import type { Action, Player } from '../game';
 import './TruthOrDare.css';
 
@@ -47,13 +47,14 @@ export function TruthOrDare({
   function choose(k: TodKind) {
     if (card) return;
     setKind(k);
-    setCard(drawTod(k, spice));
+    setCard(draw(k, spice));
   }
 
   function finish(o: 'did' | 'drank') {
     if (!card || outcome) return;
     setOutcome(o);
-    window.setTimeout(() => dispatch({ type: 'result', outcome: o, sips: card.sips }), REACTION_MS);
+    const delta = { id: player.id, points: o === 'did' ? 1 : 0, sips: o === 'drank' ? card.sips : 0 };
+    window.setTimeout(() => dispatch({ type: 'result', deltas: [delta] }), REACTION_MS);
   }
 
   const secs = Math.ceil(left);

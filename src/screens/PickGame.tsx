@@ -1,12 +1,12 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { BackIcon, BombIcon, Chili, DiceIcon, FlameIcon, HandIcon, SignpostIcon, TargetIcon } from '../components/Icons';
 import type { Spice } from '../data';
-import type { Action, GameId } from '../game';
+import type { Action, Choice } from '../game';
 import './PickGame.css';
 
 interface Tile {
   id: string;
-  game?: GameId; // set only for games that are playable already
+  game?: Choice; // set only for games that are playable already
   title: string;
   bg: string;
   fg: string;
@@ -20,12 +20,12 @@ interface Tile {
 }
 
 const TILES: Tile[] = [
-  { id: 'mix', title: 'Mix it up', bg: '#2B1030', fg: '#FFF6EE', rot: -1.5, anim: 'roll', burst: 'clack!', big: true, icon: (s) => <DiceIcon style={s} /> },
+  { id: 'mix', game: 'mix', title: 'Mix it up', bg: '#2B1030', fg: '#FFF6EE', rot: -1.5, anim: 'roll', burst: 'clack!', big: true, icon: (s) => <DiceIcon style={s} /> },
   { id: 'tod', game: 'tod', title: 'Truth or Dare', bg: '#FF5A1F', fg: '#2B1030', rot: 1, anim: 'flare', burst: 'fwoosh!', glow: true, icon: (s) => <FlameIcon style={s} /> },
-  { id: 'wyr', title: 'Would You Rather', bg: '#FFC93C', fg: '#2B1030', rot: -1, anim: 'wiggle', burst: 'boing!', icon: (s) => <SignpostIcon style={s} /> },
-  { id: 'nhie', title: 'Never Have I Ever', bg: '#9ED8FF', fg: '#2B1030', rot: 1.5, anim: 'wave', burst: 'ooh!', icon: (s) => <HandIcon style={s} /> },
-  { id: 'mlt', title: 'Most Likely To', bg: '#C9F27A', fg: '#2B1030', rot: -1.5, anim: 'thunk', burst: 'thunk!', icon: (s) => <TargetIcon style={s} /> },
-  { id: 'five', title: '5 Seconds', bg: '#D9B8FF', fg: '#2B1030', rot: 1, anim: 'boom', dur: '1.1s', burst: 'KABOOM!', icon: (s) => <BombIcon style={s} /> },
+  { id: 'wyr', game: 'wyr', title: 'Would You Rather', bg: '#FFC93C', fg: '#2B1030', rot: -1, anim: 'wiggle', burst: 'boing!', icon: (s) => <SignpostIcon style={s} /> },
+  { id: 'nhie', game: 'nhie', title: 'Never Have I Ever', bg: '#9ED8FF', fg: '#2B1030', rot: 1.5, anim: 'wave', burst: 'ooh!', icon: (s) => <HandIcon style={s} /> },
+  { id: 'mlt', game: 'mlt', title: 'Most Likely To', bg: '#C9F27A', fg: '#2B1030', rot: -1.5, anim: 'thunk', burst: 'thunk!', icon: (s) => <TargetIcon style={s} /> },
+  { id: 'five', game: 'five', title: '5 Seconds', bg: '#D9B8FF', fg: '#2B1030', rot: 1, anim: 'boom', dur: '1.1s', burst: 'KABOOM!', icon: (s) => <BombIcon style={s} /> },
 ];
 
 const LEVELS: { id: Spice; label: string; chilis: number }[] = [
@@ -35,7 +35,7 @@ const LEVELS: { id: Spice; label: string; chilis: number }[] = [
 ];
 
 export function PickGame({ spice, dispatch }: { spice: Spice; dispatch: (a: Action) => void }) {
-  const [sel, setSel] = useState<GameId | null>(null);
+  const [sel, setSel] = useState<Choice | null>(null);
   // Which tile was tapped last and how many taps so far: re-keys the animation so it replays.
   const [tap, setTap] = useState<{ id: string; n: number } | null>(null);
   const [spiceTaps, setSpiceTaps] = useState(0);
@@ -118,7 +118,7 @@ export function PickGame({ spice, dispatch }: { spice: Spice; dispatch: (a: Acti
       </div>
 
       {sel ? (
-        <button className="btn btn-ink" style={{ border: 0 }} onClick={() => dispatch({ type: 'startGame', game: sel })}>
+        <button className="btn btn-ink" style={{ border: 0 }} onClick={() => dispatch({ type: 'startGame', choice: sel })}>
           Let's go
         </button>
       ) : (

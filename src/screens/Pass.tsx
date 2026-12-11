@@ -35,7 +35,7 @@ export function Pass({
         <p className="pass-note">Everyone else: eyes off the screen. We can see you, {snitch}.</p>
       </div>
 
-      <button className="btn btn-ink" style={{ border: 0, '--sh': '#FFC93C' } as CSSProperties} onClick={() => dispatch({ type: 'go', screen: 'tod' })}>
+      <button className="btn btn-ink" style={{ border: 0, '--sh': '#FFC93C' } as CSSProperties} onClick={() => dispatch({ type: 'go', screen: 'play' })}>
         I'm {player.name}
       </button>
     </div>
