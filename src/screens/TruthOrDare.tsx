@@ -1,6 +1,7 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { mascot } from '../assets';
-import { Avatar } from '../components/Avatar';
+import { RuleSticker, useCountdown } from '../components/GameBits';
+import { Lifelines, TaskLine, newTask, taskDeltas, type Task } from '../components/Lifelines';
 import { Glass } from '../components/Icons';
 import { Reaction } from '../components/Reaction';
 import { draw, type Card, type Spice, type TodKind } from '../data';
@@ -10,29 +11,18 @@ import './TruthOrDare.css';
 const SECONDS = 30;
 const REACTION_MS = 950;
 
-function useCountdown(running: boolean, seconds: number) {
-  const [left, setLeft] = useState(seconds);
-  useEffect(() => {
-    if (!running) return;
-    const end = Date.now() + seconds * 1000;
-    const id = window.setInterval(() => {
-      const ms = Math.max(0, end - Date.now());
-      setLeft(ms / 1000);
-      if (ms === 0) window.clearInterval(id);
-    }, 100);
-    return () => window.clearInterval(id);
-  }, [running, seconds]);
-  return left;
-}
-
 export function TruthOrDare({
   player,
+  players,
+  previous,
   round,
   rounds,
   spice,
   dispatch,
 }: {
   player: Player;
+  players: Player[];
+  previous: Player;
   round: number;
   rounds: number;
   spice: Spice;
@@ -40,8 +30,10 @@ export function TruthOrDare({
 }) {
   const [kind, setKind] = useState<TodKind | null>(null);
   const [card, setCard] = useState<Card | null>(null);
-  const [outcome, setOutcome] = useState<'did' | 'drank' | null>(null);
-  const left = useCountdown(!!card && !outcome, SECONDS);
+  const [outcome, setOutcome] = useState<'did' | 'drank' | 'nope' | null>(null);
+  const [task, setTask] = useState<Task>(() => newTask(player));
+  // A new person gets a fresh 30 seconds.
+  const left = useCountdown(!!card && !outcome, SECONDS, task.actor.id);
   const timeUp = !!card && left <= 0;
 
   function choose(k: TodKind) {
@@ -53,8 +45,14 @@ export function TruthOrDare({
   function finish(o: 'did' | 'drank') {
     if (!card || outcome) return;
     setOutcome(o);
-    const delta = { id: player.id, points: o === 'did' ? 1 : 0, sips: o === 'drank' ? card.sips : 0 };
-    window.setTimeout(() => dispatch({ type: 'result', deltas: [delta] }), REACTION_MS);
+    const deltas = taskDeltas(task, o === 'did', card.sips);
+    window.setTimeout(() => dispatch({ type: 'result', deltas }), REACTION_MS);
+  }
+
+  function nope() {
+    if (outcome) return;
+    setOutcome('nope');
+    window.setTimeout(() => dispatch({ type: 'result', deltas: [], nope: true }), REACTION_MS);
   }
 
   const secs = Math.ceil(left);
@@ -68,6 +66,7 @@ export function TruthOrDare({
         <span className="pill">
           {round}/{rounds}
         </span>
+        <RuleSticker />
         <span
           className={`timer${card ? ' running' : ''}${card && secs <= 5 ? ' hurry' : ''}${timeUp ? ' up' : ''}`}
           style={timerStyle}
@@ -78,10 +77,7 @@ export function TruthOrDare({
         </span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <Avatar player={player} size={52} />
-        <span style={{ fontFamily: 'var(--display)', fontSize: 32, lineHeight: 1, overflowWrap: 'anywhere' }}>{player.name}</span>
-      </div>
+      <TaskLine task={task} />
 
       <div className="segmented">
         <button className="tod-seg" aria-pressed={kind === 'truth'} disabled={!!card && kind !== 'truth'} onClick={() => choose('truth')}>
@@ -110,7 +106,12 @@ export function TruthOrDare({
         </div>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+        {card ? (
+          <Lifelines task={task} setTask={setTask} players={players} previous={previous} dispatch={dispatch} onNope={nope} disabled={!!outcome} />
+        ) : (
+          <span />
+        )}
         <img
           src={timeUp ? mascot.sad : mascot.sideEye}
           alt="Raccoon, judging"
@@ -131,6 +132,7 @@ export function TruthOrDare({
 
       {outcome === 'did' && <Reaction img={mascot.celebrating} word="Fine." color="#C9F27A" confetti />}
       {outcome === 'drank' && <Reaction img={mascot.hiccup} word="Glug glug." color="#FF8FC7" />}
+      {outcome === 'nope' && <Reaction img={mascot.sideEye} word="Nope." color="#FF8FC7" />}
     </div>
   );
 }

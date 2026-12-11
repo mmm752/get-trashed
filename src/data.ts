@@ -101,3 +101,37 @@ export function splitRather(text: string): [string, string] | null {
   const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   return [cap(parts[0].trim()), cap(parts[1].trim())];
 }
+
+/* ---------- new rules ("BREAKING NEWS") ---------- */
+
+export interface Rule {
+  text: string;
+  sticker: string;
+  level: Spice;
+}
+
+const rules: Rule[] = ((cards as { rules?: Rule[] }).rules ?? []).map((r) => ({ ...r, level: (r.level ?? 'mild') as Spice }));
+export const RULES_NOTE: string = (cards as { rules_note?: string }).rules_note ?? 'Slip up, take a sip.';
+
+/** A new rule at or below the chosen spice, never the one already in play. */
+export function drawRule(spice: Spice, current: Rule | null): Rule | null {
+  const max = LEVELS.indexOf(spice);
+  const pool = rules.filter((r) => LEVELS.indexOf(r.level) <= max && r.text !== current?.text);
+  return pool.length ? pick(pool) : null;
+}
+
+/* ---------- special cards ---------- */
+
+export type SpecialKind = 'everyone' | 'pick' | 'leader' | 'last';
+export interface Special {
+  kind: SpecialKind;
+  title: string;
+  line: string;
+  sips: number;
+}
+
+const specials: Special[] = (cards as { specials?: Special[] }).specials ?? [];
+
+export function drawSpecial(): Special | null {
+  return specials.length ? pick(specials) : null;
+}

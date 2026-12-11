@@ -1,11 +1,25 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import type { Rule } from '../data';
 import type { Player } from '../game';
 import { Avatar } from './Avatar';
 import { Glass } from './Icons';
 import './GameBits.css';
 
-/** Seconds left on a clock that runs while `running` is true. */
-export function useCountdown(running: boolean, seconds: number) {
+/** The house rule in force; App provides it, the game screens show it as a sticker. */
+export const RuleContext = createContext<Rule | null>(null);
+
+export function RuleSticker() {
+  const rule = useContext(RuleContext);
+  if (!rule) return null;
+  return (
+    <span className="rule-sticker" title={rule.text}>
+      Rule: {rule.sticker}
+    </span>
+  );
+}
+
+/** Seconds left on a clock that runs while `running` is true. Changing `reset` restarts it. */
+export function useCountdown(running: boolean, seconds: number, reset: unknown = 0) {
   const [left, setLeft] = useState(seconds);
   useEffect(() => {
     if (!running) return;
@@ -15,8 +29,9 @@ export function useCountdown(running: boolean, seconds: number) {
       setLeft(ms / 1000);
       if (ms === 0) window.clearInterval(id);
     }, 100);
+    setLeft(seconds);
     return () => window.clearInterval(id);
-  }, [running, seconds]);
+  }, [running, seconds, reset]);
   return left;
 }
 
@@ -42,6 +57,7 @@ export function GameTop({ round, rounds, children }: { round: number; rounds: nu
       <span className="pill">
         {round}/{rounds}
       </span>
+      <RuleSticker />
       {children}
     </div>
   );

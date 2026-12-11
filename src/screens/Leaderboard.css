@@ -53,3 +53,4 @@
 .row.first .bar > div { background: var(--ink); }
 .row-score { font-size: 22px; font-weight: 800; min-width: 22px; text-align: right; }
 .board-scroll { flex-grow: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -24px; padding: 10px 24px 0; }
+.row-move.lifeline { color: var(--lavender); }

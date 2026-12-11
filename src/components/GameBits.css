@@ -117,3 +117,20 @@
 .actions-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .actions-2 .btn { font-size: 20px; padding: 18px 8px; }
 .btn:disabled:not(.btn-ghost) { opacity: 0.35; }
+
+.rule-sticker {
+  display: inline-block;
+  max-width: 190px;
+  background: var(--mustard);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(-3deg);
+  box-shadow: 0 3px 0 var(--ink);
+  animation: sticker-in 0.45s 0.3s var(--spring) both;
+}

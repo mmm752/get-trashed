@@ -17,6 +17,15 @@ function comment(players: Player[], order: Player[], last: RoundResult | null, m
   const bottom = order[order.length - 1];
   if (!last) return `${leader.name} is winning. Somehow.`;
   const name = (id: string) => players.find((p) => p.id === id)?.name ?? '';
+  if (last.nope) return pick([`${name(last.turnId)} said nope. Bold.`, 'Nope. Nobody drinks. Boring.', `${name(last.turnId)} used a lifeline. Coward. Smart coward.`]);
+  if (last.won.length === 1) return `${name(last.won[0])} wins a lifeline. Use it wisely. Or don't.`;
+  if (last.won.length > 1) return `${last.won.map(name).join(', ')} win lifelines. Generous.`;
+  if (last.game === 'special') {
+    const d = last.deltas;
+    if (d.length >= players.length) return pick(['Everyone drinks. Healthy.', 'Special card. Special liver damage.']);
+    if (d.length === 1) return pick([`${name(d[0].id)} drinks. Brutal.`, `Sorry, ${name(d[0].id)}. Not sorry.`]);
+    return `${d.map((x) => name(x.id)).join(', ')}. Bottoms up.`;
+  }
   const winners = last.deltas.filter((d) => d.points > 0).map((d) => name(d.id));
   const drinkers = last.deltas.filter((d) => d.sips > 0);
   const climber = [...order].sort((a, b) => (moved[b.id] ?? 0) - (moved[a.id] ?? 0))[0];
@@ -138,6 +147,7 @@ export function Leaderboard({
                   {settled && up > 0 && <span className="row-move up">▲{up}</span>}
                   {settled && up < 0 && <span className="row-move down">▼{-up}</span>}
                   {sippedNow > 0 && <span className="row-move drinks">drinks {sippedNow}</span>}
+                  {last?.won.includes(p.id) && <span className="row-move lifeline">+lifeline</span>}
                 </span>
                 <div className="bar">
                   <div style={{ width: `${Math.max(width, score > 0 ? 6 : 0)}%` }} />

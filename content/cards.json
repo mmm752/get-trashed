@@ -3106,5 +3106,134 @@
   {
    "text": "Finish your drink, then let the group choose a song you sing the chorus of. Standing on a chair."
   }
+ ],
+ "rules": [
+  {
+   "text": "No saying “yes”.",
+   "sticker": "No saying “yes”",
+   "level": "mild"
+  },
+  {
+   "text": "No saying “no”.",
+   "sticker": "No saying “no”",
+   "level": "mild"
+  },
+  {
+   "text": "No first names. Nicknames only.",
+   "sticker": "Nicknames only",
+   "level": "mild"
+  },
+  {
+   "text": "No pointing. Use your elbow.",
+   "sticker": "No pointing",
+   "level": "mild"
+  },
+  {
+   "text": "Drink with your other hand.",
+   "sticker": "Wrong hand only",
+   "level": "mild"
+  },
+  {
+   "text": "No swearing.",
+   "sticker": "No swearing",
+   "level": "mild"
+  },
+  {
+   "text": "Hands off your phone.",
+   "sticker": "Phones down",
+   "level": "mild"
+  },
+  {
+   "text": "Whisper. Everything.",
+   "sticker": "Whispers only",
+   "level": "mild"
+  },
+  {
+   "text": "Start every sentence with “Your honour”.",
+   "sticker": "“Your honour” first",
+   "level": "spicy"
+  },
+  {
+   "text": "No laughing.",
+   "sticker": "No laughing",
+   "level": "spicy"
+  },
+  {
+   "text": "Talk about yourself in the third person.",
+   "sticker": "Third person only",
+   "level": "spicy"
+  },
+  {
+   "text": "Say “cheers” before every sip. Forget and drink again.",
+   "sticker": "Cheers every sip",
+   "level": "spicy"
+  },
+  {
+   "text": "Every drink is a toast to the raccoon. Out loud.",
+   "sticker": "Toast the raccoon",
+   "level": "spicy"
+  },
+  {
+   "text": "End every sentence with “babe”.",
+   "sticker": "End with “babe”",
+   "level": "spicy"
+  },
+  {
+   "text": "Pick an accent. Keep it.",
+   "sticker": "Accents on",
+   "level": "unhinged"
+  },
+  {
+   "text": "No saying numbers.",
+   "sticker": "No numbers",
+   "level": "unhinged"
+  },
+  {
+   "text": "Questions only. Every sentence is a question.",
+   "sticker": "Questions only",
+   "level": "unhinged"
+  },
+  {
+   "text": "Opera voice only.",
+   "sticker": "Opera voice",
+   "level": "unhinged"
+  },
+  {
+   "text": "Touch your phone and the group reads your last text out loud.",
+   "sticker": "Phones are public",
+   "level": "unhinged"
+  },
+  {
+   "text": "No names at all. Point with your elbow or suffer.",
+   "sticker": "No names at all",
+   "level": "unhinged"
+  }
+ ],
+ "rules_note": "Slip up, take a sip. Until the next rule.",
+ "specials": [
+  {
+   "kind": "everyone",
+   "title": "Everyone drinks.",
+   "line": "No exceptions. Not even you.",
+   "sips": 2
+  },
+  {
+   "kind": "pick",
+   "title": "Pick who drinks.",
+   "line": "Choose violence.",
+   "sips": 3
+  },
+  {
+   "kind": "leader",
+   "title": "The leader drinks.",
+   "line": "Heavy is the head.",
+   "sips": 2
+  },
+  {
+   "kind": "last",
+   "title": "Last place drinks.",
+   "line": "Kick them while they're down.",
+   "sips": 1
+  }
  ]
 }

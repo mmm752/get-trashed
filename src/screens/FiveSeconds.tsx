@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { mascot } from '../assets';
-import { CardLabel, PlayerLine, useCountdown } from '../components/GameBits';
+import { CardLabel, RuleSticker, useCountdown } from '../components/GameBits';
+import { Lifelines, TaskLine, newTask, taskDeltas, type Task } from '../components/Lifelines';
 import { Reaction } from '../components/Reaction';
 import { draw, type Spice } from '../data';
 import type { Action, Player } from '../game';
@@ -10,11 +11,24 @@ const FUSE = 5;
 const REACTION_MS = 950;
 
 /** "Name 3 …" before the bomb goes off. All three ticked → +1, otherwise drink. */
-export function FiveSeconds({ player, spice, dispatch }: { player: Player; spice: Spice; dispatch: (a: Action) => void }) {
+export function FiveSeconds({
+  player,
+  players,
+  previous,
+  spice,
+  dispatch,
+}: {
+  player: Player;
+  players: Player[];
+  previous: Player;
+  spice: Spice;
+  dispatch: (a: Action) => void;
+}) {
+  const [task, setTask] = useState<Task>(() => newTask(player));
   const [card] = useState(() => draw('five_seconds', spice));
   const [lit, setLit] = useState(false);
   const [ticks, setTicks] = useState([false, false, false]);
-  const [outcome, setOutcome] = useState<'did' | 'drank' | null>(null);
+  const [outcome, setOutcome] = useState<'did' | 'drank' | 'nope' | null>(null);
   const all = ticks.every(Boolean);
   const left = useCountdown(lit && !all && !outcome, FUSE);
   const boom = lit && left <= 0 && !all;
@@ -28,14 +42,21 @@ export function FiveSeconds({ player, spice, dispatch }: { player: Player; spice
   function finish(o: 'did' | 'drank') {
     if (outcome) return;
     setOutcome(o);
-    const delta = { id: player.id, points: o === 'did' ? 1 : 0, sips: o === 'drank' ? card.sips : 0 };
-    window.setTimeout(() => dispatch({ type: 'result', deltas: [delta] }), REACTION_MS);
+    const deltas = taskDeltas(task, o === 'did', card.sips);
+    window.setTimeout(() => dispatch({ type: 'result', deltas }), REACTION_MS);
+  }
+
+  function nope() {
+    if (outcome) return;
+    setOutcome('nope');
+    window.setTimeout(() => dispatch({ type: 'result', deltas: [], nope: true }), REACTION_MS);
   }
 
   return (
     <div className={`screen five${boom ? ' exploded' : ''}`}>
-      <div style={{ paddingTop: 6 }}>
-        <PlayerLine player={player} />
+      <div className="five-top">
+        <TaskLine task={task} />
+        <RuleSticker />
       </div>
 
       <div className="game-card five-card">
@@ -78,6 +99,10 @@ export function FiveSeconds({ player, spice, dispatch }: { player: Player; spice
         )}
       </div>
 
+      {!lit && !outcome && (
+        <Lifelines task={task} setTask={setTask} players={players} previous={previous} dispatch={dispatch} onNope={nope} />
+      )}
+
       <div className="ticks">
         {ticks.map((t, i) => (
           <button
@@ -104,6 +129,7 @@ export function FiveSeconds({ player, spice, dispatch }: { player: Player; spice
 
       {outcome === 'did' && <Reaction img={mascot.celebrating} word="Fine." color="#C9F27A" confetti />}
       {outcome === 'drank' && <Reaction img={mascot.hiccup} word="Glug glug." color="#FF8FC7" />}
+      {outcome === 'nope' && <Reaction img={mascot.sideEye} word="Nope." color="#FF8FC7" />}
     </div>
   );
 }

@@ -14,6 +14,9 @@ import { WouldYouRather } from './screens/WouldYouRather';
 import { NeverHaveIEver } from './screens/NeverHaveIEver';
 import { MostLikely } from './screens/MostLikely';
 import { FiveSeconds } from './screens/FiveSeconds';
+import { NewRule } from './screens/NewRule';
+import { Special } from './screens/Special';
+import { RuleContext } from './components/GameBits';
 import type { GameId } from './game';
 
 // Phone status-bar colour follows the screen's background.
@@ -25,6 +28,7 @@ const THEME: Record<Screen, string> = {
   pick: '#F9B8D6',
   pass: '#FF5A1F',
   play: '#F9B8D6',
+  rule: '#2B1030',
   board: '#2B1030',
   over: '#FFC93C',
 };
@@ -38,11 +42,13 @@ export default function App() {
   useEffect(() => save(state), [state.players, state.rounds, state.spice]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', screen === 'play' ? PLAY_THEME[state.current] : THEME[screen]);
-  }, [screen, state.current]);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', screen === 'play' ? (state.special ? '#FFC93C' : PLAY_THEME[state.current]) : THEME[screen]);
+  }, [screen, state.current, state.special]);
 
   // If players were removed mid-game, never point at a missing player.
   const current = players[turn % Math.max(1, players.length)];
+  // Whoever handed the phone over: where Reverse sends a task.
+  const previous = players[(turn - 1 + players.length) % Math.max(1, players.length)];
 
   let key: string = screen;
   let node: ReactNode = null;
@@ -64,20 +70,29 @@ export default function App() {
       break;
     case 'pass':
       key = `pass-${round}`;
-      node = <Pass player={current} others={players.filter((p) => p.id !== current.id)} round={round} rounds={rounds} dispatch={dispatch} />;
+      node = <Pass player={current} special={!!state.special} others={players.filter((p) => p.id !== current.id)} round={round} rounds={rounds} dispatch={dispatch} />;
       break;
     case 'play': {
       key = `play-${round}`;
       const others = players.filter((p) => p.id !== current.id);
       const common = { round, rounds, spice: state.spice, dispatch };
       const game: GameId = state.current;
-      if (game === 'tod') node = <TruthOrDare player={current} {...common} />;
+      const task = { players, previous };
+      if (state.special) {
+        node = <Special card={state.special} player={current} players={players} round={round} rounds={rounds} dispatch={dispatch} />;
+        break;
+      }
+      if (game === 'tod') node = <TruthOrDare player={current} {...task} {...common} />;
       if (game === 'wyr') node = <WouldYouRather player={current} others={others} {...common} />;
       if (game === 'nhie') node = <NeverHaveIEver player={current} players={players} others={others} {...common} />;
       if (game === 'mlt') node = <MostLikely players={players} {...common} />;
-      if (game === 'five') node = <FiveSeconds player={current} {...common} />;
+      if (game === 'five') node = <FiveSeconds player={current} {...task} {...common} />;
       break;
     }
+    case 'rule':
+      key = `rule-${round}`;
+      node = state.rule && <NewRule rule={state.rule} dispatch={dispatch} />;
+      break;
     case 'board':
       key = `board-${round}`;
       node = <Leaderboard players={players} before={state.before} last={state.last} round={round} rounds={rounds} dispatch={dispatch} />;
@@ -89,7 +104,9 @@ export default function App() {
 
   return (
     <div className="app">
-      <Stage k={key}>{node}</Stage>
+      <RuleContext.Provider value={state.rule}>
+        <Stage k={key}>{node}</Stage>
+      </RuleContext.Provider>
     </div>
   );
 }
