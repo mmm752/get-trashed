@@ -87,7 +87,7 @@ The screen designs are in `design/screens/` (one HTML file per screen; open them
 | peeking.png | Pass the phone (covers eyes) |
 | passed-out.png | Game over |
 
-Trolley characters are in `assets/trolley/`; `cards.json` links each character to its image where one exists (24 of 36 so far).
+Trolley characters are in `assets/trolley/`; `cards.json` links each character to its image where one exists (all 36).
 
 ## Animation and sound
 

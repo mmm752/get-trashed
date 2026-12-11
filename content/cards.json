@@ -1086,40 +1086,52 @@
    "image": "assets/trolley/dealer.png"
   },
   {
-   "text": "Your boss, who thinks you're best friends"
+   "text": "Your boss, who thinks you're best friends",
+   "image": "assets/trolley/boss.png"
   },
   {
-   "text": "The childhood bully who now sells essential oils"
+   "text": "The childhood bully who now sells essential oils",
+   "image": "assets/trolley/oilseller.png"
   },
   {
-   "text": "A golden retriever who killed a man. He had his reasons."
+   "text": "A golden retriever who killed a man. He had his reasons.",
+   "image": "assets/trolley/retriever.png"
   },
   {
-   "text": "The last panda on Earth, who refuses to have sex"
+   "text": "The last panda on Earth, who refuses to have sex",
+   "image": "assets/trolley/panda.png"
   },
   {
-   "text": "A goose with a knife"
+   "text": "A goose with a knife",
+   "image": "assets/trolley/goose.png"
   },
   {
-   "text": "A one-legged pigeon with a wife and kids"
+   "text": "A one-legged pigeon with a wife and kids",
+   "image": "assets/trolley/pigeon.png"
   },
   {
-   "text": "A cat who understands everything and judges you"
+   "text": "A cat who understands everything and judges you",
+   "image": "assets/trolley/cat.png"
   },
   {
-   "text": "A raccoon lawyer, 100% win rate"
+   "text": "A raccoon lawyer, 100% win rate",
+   "image": "assets/trolley/lawyer.png"
   },
   {
-   "text": "A capybara who's friends with everybody, including the killer"
+   "text": "A capybara who's friends with everybody, including the killer",
+   "image": "assets/trolley/capybara.png"
   },
   {
-   "text": "The last mosquito in the world. Pregnant."
+   "text": "The last mosquito in the world. Pregnant.",
+   "image": "assets/trolley/mosquito.png"
   },
   {
-   "text": "A Roomba that became conscious and only knows suffering"
+   "text": "A Roomba that became conscious and only knows suffering",
+   "image": "assets/trolley/roomba.png"
   },
   {
-   "text": "Alexa, who's heard everything"
+   "text": "Alexa, who's heard everything",
+   "image": "assets/trolley/alexa.png"
   }
  ],
  "trolley_twists": [
