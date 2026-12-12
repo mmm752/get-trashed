@@ -22,6 +22,7 @@ export function setMuted(m: boolean) {
   }
   listeners.forEach((l) => l());
   if (!m) play('pop');
+  syncMusic();
 }
 
 export function useMuted(): boolean {
@@ -73,7 +74,10 @@ export function unlockAudio() {
     src.connect(c.destination);
     src.start(0);
     void c.resume().then(() => {
-      if (c.state === 'running') events.forEach((e) => document.removeEventListener(e, wake, true));
+      if (c.state === 'running') {
+        events.forEach((e) => document.removeEventListener(e, wake, true));
+        syncMusic();
+      }
     });
   };
   events.forEach((e) => document.addEventListener(e, wake, { capture: true, passive: true }));
@@ -220,3 +224,157 @@ export function soundOnTaps() {
     { passive: true },
   );
 }
+
+/* ---------- background music ---------- */
+// A short, chill party loop made on the fly: kick, hats, bass and off-beat chord stabs. Loops forever, quietly.
+
+const MUSIC_KEY = 'get-trashed:music';
+let musicOn = (() => {
+  try {
+    return localStorage.getItem(MUSIC_KEY) !== '0';
+  } catch {
+    return true;
+  }
+})();
+const musicListeners = new Set<() => void>();
+
+export function setMusic(on: boolean) {
+  musicOn = on;
+  try {
+    localStorage.setItem(MUSIC_KEY, on ? '1' : '0');
+  } catch {
+    /* fine */
+  }
+  musicListeners.forEach((l) => l());
+  syncMusic();
+}
+
+export function useMusic(): boolean {
+  return useSyncExternalStore(
+    (l) => {
+      musicListeners.add(l);
+      return () => musicListeners.delete(l);
+    },
+    () => musicOn,
+  );
+}
+
+const BPM = 104;
+const STEP = 60 / BPM / 2; // eighth notes
+// Am – F – C – G, two bars each chord-step of 8 eighths. Semitones from A4.
+const CHORDS: number[][] = [
+  [0, 3, 7],
+  [-4, 0, 3],
+  [3, 7, 10],
+  [-2, 2, 5],
+];
+const BASS = [-24, -28, -21, -26]; // roots, two octaves down
+const BASS_RHYTHM = [1, 0, 0, 1, 0, 1, 1, 0]; // which eighths the bass plays
+const NOTE_HZ = (n: number) => 440 * 2 ** (n / 12);
+
+let musicBus: GainNode | null = null;
+let timer: number | null = null;
+let nextAt = 0;
+let step = 0;
+let hatBuffer: AudioBuffer | null = null;
+
+function voice(c: AudioContext, at: number, dur: number, hz: number, type: OscillatorType, vol: number, cutoff: number) {
+  const o = c.createOscillator();
+  o.type = type;
+  o.frequency.value = hz;
+  const f = c.createBiquadFilter();
+  f.type = 'lowpass';
+  f.frequency.value = cutoff;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(vol, at + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  o.connect(f).connect(g).connect(musicBus!);
+  o.start(at);
+  o.stop(at + dur + 0.02);
+}
+
+function scheduleStep(c: AudioContext, at: number, i: number) {
+  const beat = i % 8;
+  const chord = Math.floor(i / 16) % CHORDS.length;
+  // Kick on the beat, softer on 2 and 4.
+  if (beat % 2 === 0) {
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.frequency.setValueAtTime(130, at);
+    o.frequency.exponentialRampToValueAtTime(42, at + 0.18);
+    g.gain.setValueAtTime(beat % 4 === 0 ? 0.9 : 0.55, at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.25);
+    o.connect(g).connect(musicBus!);
+    o.start(at);
+    o.stop(at + 0.27);
+  }
+  // Hats on the off-beats.
+  if (beat % 2 === 1 && hatBuffer) {
+    const src = c.createBufferSource();
+    src.buffer = hatBuffer;
+    const f = c.createBiquadFilter();
+    f.type = 'highpass';
+    f.frequency.value = 7000;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.18, at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
+    src.connect(f).connect(g).connect(musicBus!);
+    src.start(at);
+  }
+  // Bass.
+  if (BASS_RHYTHM[beat]) voice(c, at, STEP * 0.9, NOTE_HZ(BASS[chord] + (beat === 6 ? 12 : 0)), 'triangle', 0.5, 600);
+  // Chord stabs on 2-and and 4-and.
+  if (beat === 3 || beat === 7) for (const n of CHORDS[chord]) voice(c, at, STEP * 0.7, NOTE_HZ(n - 12), 'sawtooth', 0.07, 1400);
+}
+
+function startMusic() {
+  if (timer !== null) return;
+  const c = ctx;
+  if (!c || !master || c.state !== 'running') return;
+  if (!musicBus) {
+    musicBus = c.createGain();
+    musicBus.connect(master);
+  }
+  if (!hatBuffer) {
+    hatBuffer = c.createBuffer(1, Math.ceil(c.sampleRate * 0.06), c.sampleRate);
+    const d = hatBuffer.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  // Fade in, quietly: it sits under the game, not on top of it.
+  musicBus.gain.cancelScheduledValues(c.currentTime);
+  musicBus.gain.setValueAtTime(0.0001, c.currentTime);
+  musicBus.gain.exponentialRampToValueAtTime(0.22, c.currentTime + 1.5);
+  nextAt = c.currentTime + 0.1;
+  step = 0;
+  // Look ahead a little, every 100 ms.
+  timer = window.setInterval(() => {
+    while (nextAt < c.currentTime + 0.3) {
+      scheduleStep(c, nextAt, step);
+      nextAt += STEP;
+      step++;
+    }
+  }, 100);
+}
+
+function stopMusic() {
+  if (timer !== null) window.clearInterval(timer);
+  timer = null;
+  if (ctx && musicBus) {
+    musicBus.gain.cancelScheduledValues(ctx.currentTime);
+    musicBus.gain.setValueAtTime(musicBus.gain.value, ctx.currentTime);
+    musicBus.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.3);
+  }
+}
+
+/** Music plays when it's switched on, sound isn't muted, the phone allowed audio and the app is on screen. */
+function syncMusic() {
+  if (musicOn && !muted && !document.hidden && ctx?.state === 'running') startMusic();
+  else stopMusic();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopMusic();
+  else if (ctx && ctx.state !== 'running') void ctx.resume().then(syncMusic, () => {});
+  else syncMusic();
+});

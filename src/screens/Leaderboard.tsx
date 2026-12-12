@@ -4,6 +4,7 @@ import { Avatar } from '../components/Avatar';
 import { Confetti } from '../components/Confetti';
 import { FlagIcon } from '../components/Icons';
 import { SoundToggle } from '../components/SoundToggle';
+import { MusicToggle } from '../components/MusicToggle';
 import { pick } from '../data';
 import { ranking, type Action, type Player, type RoundResult } from '../game';
 import './Leaderboard.css';
@@ -111,6 +112,7 @@ export function Leaderboard({
           round {round}
         </h1>
         <div style={{ display: 'flex', gap: 10 }}>
+          <MusicToggle />
           <SoundToggle />
           <button className="icon-btn" aria-label="End game" onClick={() => dispatch({ type: 'endGame' })}>
             <FlagIcon />

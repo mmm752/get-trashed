@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { mascot } from '../assets';
 import { DiscoBall, SettingsIcon, Star } from '../components/Icons';
 import { SoundToggle } from '../components/SoundToggle';
+import { MusicToggle } from '../components/MusicToggle';
 import type { Action } from '../game';
 import './Start.css';
 
@@ -14,6 +15,7 @@ export function Start({ rounds, dispatch }: { rounds: number; dispatch: (a: Acti
     <div className="screen start">
       <DiscoBall style={{ position: 'absolute', top: 0, left: 40, transformOrigin: '30px 0', animation: 'swing 3.5s ease-in-out infinite' }} />
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+        <MusicToggle />
         <SoundToggle />
         <button className="icon-btn" aria-label="Settings" onClick={() => setSettings(true)}>
           <SettingsIcon />
