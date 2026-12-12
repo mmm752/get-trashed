@@ -172,3 +172,80 @@ export function BombIcon({ style }: { style?: CSSProperties }) {
     </svg>
   );
 }
+
+export function TrolleyIcon({ style }: { style?: CSSProperties }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style={style}>
+      <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+        <path d="M5 9 H27 L25 23 H7 Z" fill="#6FBF73" />
+        <rect x="3" y="6" width="26" height="4" rx="1.5" fill={INK} />
+        <circle cx="10" cy="26" r="3" fill={INK} />
+        <circle cx="22" cy="26" r="3" fill={INK} />
+      </g>
+    </svg>
+  );
+}
+
+export function BandageIcon({ style }: { style?: CSSProperties }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style={style}>
+      <g transform="rotate(-40 16 16)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+        <rect x="2" y="10" width="28" height="12" rx="6" fill="#FFD9A8" />
+        <rect x="11" y="10" width="10" height="12" fill="#FF8FC7" />
+      </g>
+      <g fill={INK}>
+        <circle cx="14.5" cy="15" r="1" />
+        <circle cx="17.5" cy="17" r="1" />
+        <circle cx="15" cy="18.5" r="1" />
+      </g>
+    </svg>
+  );
+}
+
+export function CardsIcon({ style }: { style?: CSSProperties }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style={style}>
+      <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+        <rect x="3" y="5" width="15" height="21" rx="3" fill={INK} transform="rotate(-10 10 15)" />
+        <rect x="13" y="6" width="15" height="21" rx="3" fill="#FFF6EE" transform="rotate(8 20 16)" />
+      </g>
+      <path d="M17 13 H24 M17 17 H22" stroke={INK} strokeWidth="2" strokeLinecap="round" transform="rotate(8 20 16)" />
+    </svg>
+  );
+}
+
+export function MaskIcon({ style }: { style?: CSSProperties }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style={style}>
+      <path d="M4 7 Q16 3 28 7 Q28 22 16 28 Q4 22 4 7 Z" fill="#FFC93C" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M9 13 Q11 11 13 13 M19 13 Q21 11 23 13" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M11 19 Q16 24 21 19" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function PenIcon({ style }: { style?: CSSProperties }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style={style}>
+      <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+        <path d="M6 26 L8 19 L22 5 L27 10 L13 24 Z" fill="#9ED8FF" />
+        <path d="M6 26 L8 19 L13 24 Z" fill="#FFD9A8" />
+        <path d="M19 8 L24 13" />
+      </g>
+    </svg>
+  );
+}
+
+export function SpyIcon({ style }: { style?: CSSProperties }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style={style}>
+      <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round">
+        <path d="M5 13 Q16 2 27 13 Z" fill={INK} />
+        <path d="M2 14 H30" strokeLinecap="round" />
+        <circle cx="10" cy="20" r="4.5" fill="#FFF6EE" />
+        <circle cx="22" cy="20" r="4.5" fill="#FFF6EE" />
+        <path d="M14.5 20 Q16 18.5 17.5 20" fill="none" />
+      </g>
+    </svg>
+  );
+}

@@ -17,6 +17,12 @@ import { FiveSeconds } from './screens/FiveSeconds';
 import { NewRule } from './screens/NewRule';
 import { Special } from './screens/Special';
 import { WriteCard } from './screens/WriteCard';
+import { Trolley } from './screens/Trolley';
+import { ShitHappens } from './screens/ShitHappens';
+import { Cah } from './screens/Cah';
+import { Charades } from './screens/Charades';
+import { WhoWrote } from './screens/WhoWrote';
+import { Impostor } from './screens/Impostor';
 import { RuleContext } from './components/GameBits';
 import type { GameId } from './game';
 
@@ -35,7 +41,19 @@ const THEME: Record<Screen, string> = {
   over: '#FFC93C',
 };
 
-const PLAY_THEME: Record<GameId, string> = { tod: '#F9B8D6', wyr: '#F9B8D6', nhie: '#9ED8FF', mlt: '#C9F27A', five: '#D9B8FF' };
+const PLAY_THEME: Record<GameId, string> = {
+  tod: '#F9B8D6',
+  wyr: '#F9B8D6',
+  nhie: '#9ED8FF',
+  mlt: '#C9F27A',
+  five: '#D9B8FF',
+  trolley: '#F9B8D6',
+  shit: '#FFC93C',
+  cah: '#F9B8D6',
+  charades: '#9ED8FF',
+  who: '#D9B8FF',
+  impostor: '#FF8FC7',
+};
 
 export default function App() {
   const [state, dispatch] = useReducer(reducer, undefined, initialState);
@@ -89,6 +107,12 @@ export default function App() {
       if (game === 'nhie') node = <NeverHaveIEver player={current} players={players} others={others} {...common} />;
       if (game === 'mlt') node = <MostLikely players={players} {...common} />;
       if (game === 'five') node = <FiveSeconds player={current} {...task} {...common} />;
+      if (game === 'trolley') node = <Trolley player={current} others={others} dispatch={dispatch} />;
+      if (game === 'shit') node = <ShitHappens player={current} {...common} />;
+      if (game === 'cah') node = <Cah player={current} others={others} players={players} {...common} />;
+      if (game === 'charades') node = <Charades player={current} others={others} {...common} />;
+      if (game === 'who') node = <WhoWrote player={current} players={players} {...common} />;
+      if (game === 'impostor') node = <Impostor player={current} players={players} {...common} />;
       break;
     }
     case 'rule':

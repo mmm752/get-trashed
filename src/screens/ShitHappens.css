@@ -1,0 +1,44 @@
+.shit { background: var(--mustard); gap: 10px; }
+.shit-title { font-size: 30px; line-height: 1; transform-origin: left center; overflow-wrap: anywhere; }
+.shit-end { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; opacity: 0.75; }
+.shit-list { position: relative; flex-shrink: 0; }
+.mishap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--ink);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  transition: top 0.25s var(--spring), transform 0.2s, box-shadow 0.2s, background 0.3s;
+  animation: card-land 0.5s var(--d) cubic-bezier(0.2, 0.9, 0.35, 1.1) backwards;
+}
+.mishap.dragging { transition: transform 0.2s, box-shadow 0.2s; transform: scale(1.04) rotate(-1.5deg); box-shadow: 0 10px 0 var(--ink); z-index: 3; cursor: grabbing; }
+.mishap.ok { background: var(--lime); }
+.mishap.bad { background: var(--hot); }
+.mishap-pos { width: 34px; height: 34px; flex-shrink: 0; border-radius: 11px; background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.mishap-text { flex-grow: 1; font-size: 14px; font-weight: 700; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.grip { display: flex; flex-direction: column; gap: 4px; padding: 6px 2px; opacity: 0.5; }
+.grip i { display: block; width: 18px; height: 3px; border-radius: 2px; background: var(--ink); }
+.pain {
+  flex-shrink: 0;
+  min-width: 46px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 22px;
+  background: var(--ink);
+  color: var(--mustard);
+  border-radius: 12px;
+  padding: 2px 6px;
+  transform: rotate(4deg);
+  animation: sticker-in 0.4s var(--spring) both;
+}
+.shit-verdict { margin: 0; text-align: center; font-size: 18px; font-weight: 800; animation: slam 0.4s 0.6s ease-out both; }
+@keyframes slam { 0% { transform: translateY(-14px) scale(1.15); opacity: 0; } 100% { transform: none; opacity: 1; } }

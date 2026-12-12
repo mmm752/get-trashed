@@ -114,6 +114,7 @@ const piles = new Map<string, Card[]>();
 export function resetDecks() {
   piles.clear();
   for (const d of Object.keys(queued) as Deck[]) queued[d] = [];
+  bags.clear();
 }
 
 function pickLevel(spice: Spice): Spice {
@@ -199,4 +200,107 @@ const specials: Special[] = (cards as { specials?: Special[] }).specials ?? [];
 
 export function drawSpecial(): Special | null {
   return specials.length ? pick(specials) : null;
+}
+
+/* ---------- the later games ---------- */
+
+/** One shuffled pile per name: deal n items, reshuffling only when the pile runs out. */
+const bags = new Map<string, unknown[]>();
+function deal<T>(name: string, list: T[], n: number): T[] {
+  const outList: T[] = [];
+  let bag = bags.get(name) as T[] | undefined;
+  for (let i = 0; i < n; i++) {
+    if (!bag || bag.length === 0) {
+      bag = shuffle(list.filter((x) => !outList.includes(x)));
+      bags.set(name, bag);
+    }
+    const next = bag.pop();
+    if (next !== undefined) outList.push(next);
+  }
+  return outList;
+}
+export function resetBags() {
+  bags.clear();
+}
+
+const levelOk = (level: string | undefined, spice: Spice) => LEVELS.indexOf((level ?? 'mild') as Spice) <= LEVELS.indexOf(spice);
+/** Category names from cards.json, without the emoji (no emoji in the UI). */
+export const cleanCategory = (c: string | undefined) => (c ?? '').replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}️‍]/gu, '').trim();
+
+// Trolley: characters with their raccoon pictures, and plot twists.
+const trolleyPictures = import.meta.glob('../assets/trolley/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+export interface Character {
+  text: string;
+  image?: string;
+}
+const characters: Character[] = (cards.trolley_characters as { text: string; image?: string }[]).map((c) => ({
+  text: c.text,
+  image: c.image ? trolleyPictures[`../${c.image}`] : undefined,
+}));
+const twists: string[] = (cards.trolley_twists as { text: string }[]).map((t) => t.text);
+export const dealCharacters = (n: number) => deal('trolley', characters, n);
+export const dealTwists = (n: number) => deal('twists', twists, n);
+
+// Shit Happens: situations with a pain score 1–100.
+export interface Mishap {
+  text: string;
+  pain: number;
+}
+const mishaps: Mishap[] = cards.shit_happens as Mishap[];
+/** Four situations, no two with the same pain score. */
+export function dealMishaps(n = 4): Mishap[] {
+  const picked: Mishap[] = [];
+  for (let tries = 0; picked.length < n && tries < 40; tries++) {
+    const [m] = deal('shit', mishaps, 1);
+    if (m && !picked.some((p) => p.pain === m.pain)) picked.push(m);
+  }
+  return picked;
+}
+
+// Cards Against Humanity style.
+export interface Prompt {
+  text: string;
+  blanks: number;
+}
+const prompts: Prompt[] = (cards.cah_prompts as { text: string; blanks?: number }[]).map((p) => ({ text: p.text, blanks: p.blanks ?? 1 }));
+const answers = cards.cah_answers as { text: string; special?: string }[];
+export const dealPrompt = () => deal('cah-prompts', prompts, 1)[0];
+/** A hand of answers. "{random player name}" becomes one of the players. */
+export function dealAnswers(n: number, names: string[]): string[] {
+  return deal('cah-answers', answers, n).map((a) => (a.special === 'player_name' ? pick(names) : a.text));
+}
+
+// Charades.
+export interface Charade {
+  text: string;
+  category: string;
+  sips: number;
+}
+const charades = cards.charades as { text: string; category?: string; level?: string; sips?: number }[];
+export function dealCharade(spice: Spice): Charade {
+  const pool = charades.filter((c) => levelOk(c.level, spice));
+  const c = deal(`charades:${spice}`, pool, 1)[0];
+  return { text: c.text, category: cleanCategory(c.category), sips: c.sips ?? DEFAULT_SIPS[(c.level ?? 'mild') as Spice] };
+}
+
+// Who Wrote It?
+export interface Question {
+  text: string;
+  category: string;
+}
+const questions = cards.who_wrote as { text: string; category?: string; level?: string }[];
+export function dealQuestion(spice: Spice): Question {
+  const q = deal(`who:${spice}`, questions.filter((c) => levelOk(c.level, spice)), 1)[0];
+  return { text: q.text, category: cleanCategory(q.category) };
+}
+
+// Impostor.
+export interface SecretWord {
+  category: string;
+  word: string;
+}
+const impostorSets = cards.impostor as { category: string; level?: string; words: string[] }[];
+export function dealSecretWord(spice: Spice): SecretWord {
+  const set = deal(`impostor:${spice}`, impostorSets.filter((s) => levelOk(s.level, spice)), 1)[0];
+  return { category: cleanCategory(set.category), word: pick(set.words) };
 }

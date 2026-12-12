@@ -1,0 +1,8 @@
+.handoff { background: var(--orange); z-index: 5; animation: handoff-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.12) both; }
+@keyframes handoff-in { from { transform: translateY(100%) rotate(-4deg); } }
+.handoff-middle { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 0; }
+.handoff-photo { position: relative; width: 140px; height: 140px; animation: sticker-in 0.5s 0.15s var(--spring) both; }
+.handoff-photo img { position: absolute; right: -40px; bottom: -20px; width: 90px; height: 94px; object-fit: contain; transform: rotate(8deg); }
+.handoff-to { margin: 24px 0 0; font-size: 18px; font-weight: 500; }
+.handoff-name { font-size: min(64px, 15vw); line-height: 1; color: var(--cream); text-align: center; max-width: 100%; overflow-wrap: anywhere; }
+.handoff-note { margin: 14px 0 0; font-size: 16px; text-align: center; max-width: 260px; }

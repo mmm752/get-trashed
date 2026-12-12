@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import { BackIcon, BombIcon, Chili, DiceIcon, FlameIcon, HandIcon, SignpostIcon, TargetIcon } from '../components/Icons';
+import { BackIcon, BandageIcon, BombIcon, CardsIcon, Chili, DiceIcon, FlameIcon, HandIcon, MaskIcon, PenIcon, SignpostIcon, SpyIcon, TargetIcon, TrolleyIcon } from '../components/Icons';
 import type { Spice } from '../data';
 import type { Action, Choice } from '../game';
 import './PickGame.css';
@@ -26,6 +26,12 @@ const TILES: Tile[] = [
   { id: 'nhie', game: 'nhie', title: 'Never Have I Ever', bg: '#9ED8FF', fg: '#2B1030', rot: 1.5, anim: 'wave', burst: 'ooh!', icon: (s) => <HandIcon style={s} /> },
   { id: 'mlt', game: 'mlt', title: 'Most Likely To', bg: '#C9F27A', fg: '#2B1030', rot: -1.5, anim: 'thunk', burst: 'thunk!', icon: (s) => <TargetIcon style={s} /> },
   { id: 'five', game: 'five', title: '5 Seconds', bg: '#D9B8FF', fg: '#2B1030', rot: 1, anim: 'boom', dur: '1.1s', burst: 'KABOOM!', icon: (s) => <BombIcon style={s} /> },
+  { id: 'trolley', game: 'trolley', title: 'Trolley Problem', bg: '#FFF6EE', fg: '#2B1030', rot: -1, anim: 'thunk', burst: 'SPLAT!', icon: (s) => <TrolleyIcon style={s} /> },
+  { id: 'shit', game: 'shit', title: 'Shit Happens', bg: '#FFC93C', fg: '#2B1030', rot: 1.5, anim: 'wiggle', burst: 'ouch.', icon: (s) => <BandageIcon style={s} /> },
+  { id: 'cah', game: 'cah', title: 'Cards Against Us', bg: '#2B1030', fg: '#FFF6EE', rot: -1.5, anim: 'flare', burst: 'rude.', icon: (s) => <CardsIcon style={s} /> },
+  { id: 'charades', game: 'charades', title: 'Charades', bg: '#9ED8FF', fg: '#2B1030', rot: 1, anim: 'wave', burst: 'shh!', icon: (s) => <MaskIcon style={s} /> },
+  { id: 'who', game: 'who', title: 'Who Wrote It?', bg: '#D9B8FF', fg: '#2B1030', rot: -1, anim: 'wiggle', burst: 'hmm.', icon: (s) => <PenIcon style={s} /> },
+  { id: 'impostor', game: 'impostor', title: 'Impostor', bg: '#FF8FC7', fg: '#2B1030', rot: 1.5, anim: 'roll', burst: 'sus.', icon: (s) => <SpyIcon style={s} /> },
 ];
 
 const LEVELS: { id: Spice; label: string; chilis: number }[] = [
@@ -90,8 +96,6 @@ export function PickGame({ spice, dispatch }: { spice: Spice; dispatch: (a: Acti
           );
         })}
       </div>
-
-      <div style={{ flexGrow: 1 }} />
 
       <div className="segmented" style={{ '--n': 3 } as CSSProperties}>
         {LEVELS.map((l) => {

@@ -1,10 +1,10 @@
 import { drawRule, drawSpecial, pendingDecks, resetDecks, type Deck, type Rule, type Special, type Spice } from './data';
 
 export type Screen = 'start' | 'players' | 'selfie' | 'doodle' | 'pick' | 'pass' | 'play' | 'rule' | 'write' | 'board' | 'over';
-export type GameId = 'tod' | 'wyr' | 'nhie' | 'mlt' | 'five';
+export type GameId = 'tod' | 'wyr' | 'nhie' | 'mlt' | 'five' | 'trolley' | 'shit' | 'cah' | 'charades' | 'who' | 'impostor';
 /** What was picked on the "Pick your poison" screen: one game, or a random one every round. */
 export type Choice = GameId | 'mix';
-export const GAMES: GameId[] = ['tod', 'wyr', 'nhie', 'mlt', 'five'];
+export const GAMES: GameId[] = ['tod', 'wyr', 'nhie', 'mlt', 'five', 'trolley', 'shit', 'cah', 'charades', 'who', 'impostor'];
 
 export type LifelineKind = 'pass' | 'friend' | 'nope' | 'reverse';
 export const LIFELINES: LifelineKind[] = ['pass', 'friend', 'nope', 'reverse'];
@@ -292,7 +292,7 @@ export function reducer(state: State, action: Action): State {
         const rule = drawRule(state.spice, state.rule);
         if (rule) return { ...next, rule, nextRuleAt: round + 3 + Math.floor(Math.random() * 3), screen: 'rule' };
       }
-      if (round === state.writeAt && round < state.rounds) return { ...next, screen: 'write' };
+      if (round === state.writeAt && round < state.rounds && decksFor(state.choice).length) return { ...next, screen: 'write' };
       return next;
     }
 
@@ -306,7 +306,7 @@ export function reducer(state: State, action: Action): State {
       };
 
     case 'ruleRead': {
-      const write = state.round === state.writeAt && state.round < state.rounds;
+      const write = state.round === state.writeAt && state.round < state.rounds && decksFor(state.choice).length > 0;
       return { ...state, screen: write ? 'write' : 'pass' };
     }
 

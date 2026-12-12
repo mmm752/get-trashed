@@ -1,0 +1,43 @@
+.cah { gap: 14px; }
+.black-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 8px 0 var(--orange);
+  transform: rotate(-1.5deg);
+  animation: card-land 0.55s cubic-bezier(0.2, 0.9, 0.35, 1.1) both;
+}
+.black-card p { margin: 0; font-size: clamp(22px, 3.4dvh, 28px); font-weight: 800; line-height: 1.2; }
+.black-card.small { padding: 14px 18px; animation: none; }
+.black-card.small p { font-size: 18px; }
+.cah-label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mustard); }
+.cah-pick { align-self: flex-end; font-size: 13px; font-weight: 800; background: var(--cream); color: var(--ink); border-radius: 8px; padding: 2px 8px; }
+.cah-raccoon { width: min(180px, 24dvh); aspect-ratio: 1; object-fit: contain; animation: sticker-in 0.5s 0.3s var(--spring) both; }
+
+.white-cards { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 4px 10px; margin: 0 -4px; }
+.white-card {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 14px 16px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.45s var(--spring);
+  animation: sticker-in 0.4s var(--spring) both;
+}
+.white-card:nth-child(2n) { --rot: 0.8deg; }
+.white-card:nth-child(2n + 1) { --rot: -0.8deg; }
+.white-card.on { background: var(--lime); box-shadow: 0 5px 0 var(--ink); }
+.white-card:active { transform: scale(0.96); transition-duration: 0.07s; }
+.white-card b { font-weight: 800; background: var(--mustard); border-radius: 6px; padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.white-n { position: absolute; top: -10px; right: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+.cah-author { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 800; background: var(--ink); color: var(--cream); border-radius: 8px; padding: 1px 8px; animation: sticker-in 0.35s var(--spring) both; }

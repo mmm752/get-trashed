@@ -1,0 +1,51 @@
+.who-wrote { background: var(--lavender); gap: 14px; }
+.who-q.small { padding: 14px 18px; gap: 8px; animation: none; }
+.who-q.small .game-card-text { font-size: 17px; }
+.who-count { font-size: 14px; font-weight: 800; }
+.who-raccoon { width: min(180px, 24dvh); aspect-ratio: 1; object-fit: contain; animation: sticker-in 0.5s 0.3s var(--spring) both; }
+.who-input { display: flex; }
+.who-input textarea {
+  width: 100%;
+  height: clamp(120px, 22dvh, 180px);
+  resize: none;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 6px 0 var(--ink);
+  transform: rotate(-1deg);
+  outline: none;
+}
+.answer-card {
+  position: relative;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 24px;
+  padding: 22px 20px;
+  box-shadow: 0 8px 0 var(--orange);
+  transform: rotate(1deg);
+  animation: card-land 0.55s cubic-bezier(0.2, 0.9, 0.35, 1.1) both;
+}
+.answer-card p { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.answer-by {
+  position: absolute;
+  right: 14px;
+  bottom: -18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--lime);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 12px 3px 4px;
+  font-size: 15px;
+  font-weight: 800;
+  --rot: -3deg;
+  animation: sticker-in 0.4s var(--spring) both;
+}
+.answer-by.caught { background: var(--hot); }
+.who-verdict { margin: 18px 0 0; text-align: center; font-family: var(--display); font-size: 40px; line-height: 1; animation: sticker-in 0.45s 0.15s var(--spring) both; }

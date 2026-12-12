@@ -146,7 +146,7 @@ export function WhoList({
           >
             <Avatar player={p} size={44} />
             <span className="who-name">{p.name}</span>
-            <span className="who-chip">{label(on)}</span>
+            {label(on) && <span className="who-chip">{label(on)}</span>}
           </button>
         );
       })}

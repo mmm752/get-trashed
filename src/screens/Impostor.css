@@ -1,0 +1,30 @@
+.impostor { background: var(--hot); gap: 16px; }
+.impostor.talk { background: var(--lavender); }
+.imp-title { font-size: 34px; line-height: 1.05; transform-origin: left center; overflow-wrap: anywhere; }
+.imp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: clamp(200px, 32dvh, 280px);
+  padding: 22px;
+  background: var(--ink);
+  color: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 var(--orange);
+  transform: rotate(-1.5deg);
+  transition: background 0.25s, transform 0.45s var(--spring);
+  animation: card-land 0.55s cubic-bezier(0.2, 0.9, 0.35, 1.1) both;
+}
+.imp-card.flipped { background: var(--cream); color: var(--ink); animation: imp-flip 0.45s ease-out; }
+.imp-card.imp { background: var(--orange); color: var(--ink); }
+.imp-card.static { animation: imp-flip 0.45s ease-out; }
+@keyframes imp-flip { 0% { transform: rotateY(90deg) rotate(-1.5deg); } 100% { transform: rotate(-1.5deg); } }
+.imp-back { font-family: var(--display); font-size: 110px; line-height: 1; color: var(--mustard); }
+.imp-big { font-family: var(--display); font-size: clamp(34px, 5.5dvh, 48px); line-height: 1.05; text-align: center; overflow-wrap: anywhere; }
+.imp-small { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-align: center; }
+.imp-cat { align-self: flex-start; background: var(--cream); border: 3px solid var(--ink); border-radius: 12px; padding: 6px 12px; font-weight: 800; transform: rotate(-2deg); }
+.imp-raccoon { width: min(180px, 24dvh); aspect-ratio: 1; object-fit: contain; animation: sticker-in 0.5s 0.3s var(--spring) both; }
+.imp-verdict { margin: 0; text-align: center; font-size: 19px; font-weight: 800; }
