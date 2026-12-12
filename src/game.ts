@@ -1,4 +1,4 @@
-import { drawRule, drawSpecial, resetDecks, type Rule, type Special, type Spice } from './data';
+import { drawRule, drawSpecial, pendingDecks, resetDecks, type Deck, type Rule, type Special, type Spice } from './data';
 
 export type Screen = 'start' | 'players' | 'selfie' | 'doodle' | 'pick' | 'pass' | 'play' | 'rule' | 'write' | 'board' | 'over';
 export type GameId = 'tod' | 'wyr' | 'nhie' | 'mlt' | 'five';
@@ -159,8 +159,19 @@ export function initialState(): State {
 }
 
 /** The game for the next round. "Mix it up" never deals the same game twice in a row. */
+const DECK_GAME: Record<Deck, GameId> = { truth: 'tod', dare: 'tod', wyr: 'wyr', nhie: 'nhie', most_likely: 'mlt', five_seconds: 'five' };
+
+/** Which games a written card can be for: the one being played, or any with "Mix it up". */
+export function decksFor(choice: Choice | null): Deck[] {
+  const all = Object.keys(DECK_GAME) as Deck[];
+  return !choice || choice === 'mix' ? all : all.filter((d) => DECK_GAME[d] === choice);
+}
+
 function gameFor(choice: Choice, previous: GameId | null): GameId {
   if (choice !== 'mix') return choice;
+  // A card a player wrote is waiting: play its game, so it comes up in this game for sure.
+  const waiting = pendingDecks();
+  if (waiting.length) return DECK_GAME[waiting[0]];
   const options = GAMES.filter((g) => g !== previous);
   return options[Math.floor(Math.random() * options.length)];
 }
@@ -286,7 +297,13 @@ export function reducer(state: State, action: Action): State {
     }
 
     case 'wrote':
-      return { ...state, writeAt: state.writeAt + WRITE_EVERY, screen: 'pass' };
+      return {
+        ...state,
+        writeAt: state.writeAt + WRITE_EVERY,
+        // With "Mix it up", this round becomes the new card's game (a special card stays special).
+        current: state.choice === 'mix' && !state.special ? gameFor('mix', null) : state.current,
+        screen: 'pass',
+      };
 
     case 'ruleRead': {
       const write = state.round === state.writeAt && state.round < state.rounds;

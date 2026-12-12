@@ -46,16 +46,37 @@ function audio(): AudioContext | null {
     master.gain.value = 0.55;
     master.connect(ctx.destination);
   }
-  if (ctx.state === 'suspended') void ctx.resume();
+  if (ctx.state !== 'running') void ctx.resume().catch(() => {});
   return ctx;
 }
 
-/** Phones only allow sound after a tap: wake the synthesizer on the first one. */
+/**
+ * Phones only allow sound after a real tap, and only in the events that end a tap (touchend / click),
+ * not in pointerdown. Keep trying on every tap until the synthesizer is actually running.
+ */
 export function unlockAudio() {
+  // iPhone: count as media playback, so the silent switch doesn't swallow every sound (Safari 16.4+).
+  try {
+    const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = 'playback';
+  } catch {
+    /* older phones: fine */
+  }
+  const events = ['touchend', 'click', 'keydown'] as const;
   const wake = () => {
-    if (!muted) audio();
+    if (muted) return;
+    const c = audio();
+    if (!c || !master) return;
+    // A silent blip inside the tap is what really unlocks iOS.
+    const src = c.createBufferSource();
+    src.buffer = c.createBuffer(1, 1, 22050);
+    src.connect(c.destination);
+    src.start(0);
+    void c.resume().then(() => {
+      if (c.state === 'running') events.forEach((e) => document.removeEventListener(e, wake, true));
+    });
   };
-  document.addEventListener('pointerdown', wake, { once: true, passive: true });
+  events.forEach((e) => document.addEventListener(e, wake, { capture: true, passive: true }));
 }
 
 type Wave = OscillatorType;

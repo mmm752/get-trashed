@@ -34,36 +34,24 @@ const pools: Record<Deck, Card[]> = {
 
 /* ---------- cards written by players ---------- */
 
-const CUSTOM_KEY = 'get-trashed:cards';
+// They live only for the game they were written in: never saved, gone when the next game starts.
+const queued: Record<Deck, Card[]> = { truth: [], dare: [], wyr: [], nhie: [], most_likely: [], five_seconds: [] };
 
-interface SavedCard extends Card {
-  deck: Deck;
+// Older versions saved them on the phone. Forget those.
+try {
+  localStorage.removeItem('get-trashed:cards');
+} catch {
+  /* fine */
 }
 
-function loadCustom(): SavedCard[] {
-  try {
-    const list = JSON.parse(localStorage.getItem(CUSTOM_KEY) ?? '[]') as SavedCard[];
-    return Array.isArray(list) ? list.filter((c) => c && typeof c.text === 'string' && c.deck in pools) : [];
-  } catch {
-    return [];
-  }
-}
-
-const custom = loadCustom();
-for (const c of custom) pools[c.deck].push({ text: c.text, level: c.level, sips: c.sips, author: c.author });
-
-/** Put a player's card in the deck: saved on this phone, and it shows up soon in this game. */
+/** A player's card: it is dealt the next time its game comes up, before any card from the deck. */
 export function addCard(deck: Deck, card: Card) {
-  pools[deck].push(card);
-  custom.push({ ...card, deck });
-  try {
-    localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom));
-  } catch {
-    /* storage full or blocked: it still plays this session */
-  }
-  const pile = piles.get(`${deck}:${card.level}`);
-  // Cards are drawn from the end of a pile: slip it in near the end.
-  if (pile) pile.splice(Math.max(0, pile.length - Math.floor(Math.random() * 3)), 0, card);
+  queued[deck].push(card);
+}
+
+/** Piles that still hold a player's card, oldest first. */
+export function pendingDecks(): Deck[] {
+  return (Object.keys(queued) as Deck[]).filter((d) => queued[d].length > 0);
 }
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -125,6 +113,7 @@ const piles = new Map<string, Card[]>();
 
 export function resetDecks() {
   piles.clear();
+  for (const d of Object.keys(queued) as Deck[]) queued[d] = [];
 }
 
 function pickLevel(spice: Spice): Spice {
@@ -139,6 +128,8 @@ function pickLevel(spice: Spice): Spice {
 const LEVELS: Spice[] = ['mild', 'spicy', 'unhinged'];
 
 export function draw(kind: Deck, spice: Spice): Card {
+  const mine = queued[kind].shift();
+  if (mine) return mine;
   let level = pickLevel(spice);
   // A pile with no cards at this level (Most Likely To has no unhinged ones): step down to the next level that has some.
   while (!pools[kind].some((c) => c.level === level) && level !== 'mild') level = LEVELS[LEVELS.indexOf(level) - 1];

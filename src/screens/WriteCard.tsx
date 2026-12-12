@@ -4,7 +4,7 @@ import { Avatar } from '../components/Avatar';
 import { Chili } from '../components/Icons';
 import { Reaction } from '../components/Reaction';
 import { addCard, splitRather, tidyCard, type Deck, type Spice } from '../data';
-import type { Action, Player } from '../game';
+import { decksFor, type Action, type Choice, type Player } from '../game';
 import './WriteCard.css';
 
 const GAMES: { deck: Deck; label: string; ph: string }[] = [
@@ -20,16 +20,19 @@ const SIPS: Record<Spice, number> = { mild: 1, spicy: 2, unhinged: 3 };
 const LEVEL_BG: Record<Spice, string> = { mild: '#FFF6EE', spicy: '#FFC93C', unhinged: '#FF5A1F' };
 const REACTION_MS = 950;
 
-export function WriteCard({ writer, spice, dispatch }: { writer: Player; spice: Spice; dispatch: (a: Action) => void }) {
+export function WriteCard({ writer, spice, choice, dispatch }: { writer: Player; spice: Spice; choice: Choice | null; dispatch: (a: Action) => void }) {
+  // Only games that are being played, so the card is sure to come up.
+  const allowed = decksFor(choice);
+  const games = GAMES.filter((g) => allowed.includes(g.deck));
   // Only levels this game deals, or the card would never come up.
   const levels = LEVELS.slice(0, LEVELS.indexOf(spice) + 1);
-  const [deck, setDeck] = useState<Deck>('nhie');
+  const [deck, setDeck] = useState<Deck>(() => (allowed.includes('nhie') ? 'nhie' : games[0].deck));
   const [text, setText] = useState('');
   const [level, setLevel] = useState<Spice>(spice === 'mild' ? 'mild' : 'spicy');
   const [sips, setSips] = useState(SIPS[level]);
   const [done, setDone] = useState(false);
 
-  const game = GAMES.find((g) => g.deck === deck)!;
+  const game = games.find((g) => g.deck === deck) ?? games[0];
   const card = tidyCard(deck, text);
   const needsOr = deck === 'wyr' && card.length > 0 && !splitRather(card);
   const ok = card.replace(/^(never have i ever|would you rather|who's most likely to|name 3)\s*/i, '').length >= 3 && !needsOr;
@@ -65,7 +68,7 @@ export function WriteCard({ writer, spice, dispatch }: { writer: Player; spice: 
       </div>
 
       <div className="write-games" role="group" aria-label="Game">
-        {GAMES.map((g) => (
+        {games.map((g) => (
           <button key={g.deck} className="write-chip" aria-pressed={deck === g.deck} onClick={() => setDeck(g.deck)}>
             {g.label}
           </button>

@@ -97,7 +97,7 @@ export default function App() {
       break;
     case 'write':
       key = `write-${round}`;
-      node = <WriteCard writer={previous} spice={state.spice} dispatch={dispatch} />;
+      node = <WriteCard writer={previous} spice={state.spice} choice={state.choice} dispatch={dispatch} />;
       break;
     case 'board':
       key = `board-${round}`;
