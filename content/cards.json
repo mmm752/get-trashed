@@ -746,7 +746,7 @@
    "sips": 3
   },
   {
-   "text": "Would you rather relive your worst hookup every birthday, or have your best one filmed and shown at Wigilia?",
+   "text": "Would you rather relive your worst hookup every birthday, or have your best one filmed and shown at Christmas Eve dinner?",
    "level": "unhinged",
    "sips": 3
   },
@@ -1522,7 +1522,7 @@
    "blanks": 1
   },
   {
-   "text": "Wigilia was going great until Uncle Janusz brought up ____.",
+   "text": "Christmas Eve was going great until Uncle Janusz brought up ____.",
    "blanks": 1
   },
   {
@@ -1710,142 +1710,142 @@
  "charades": [
   {
    "text": "Titanic",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "The Lion King",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Fifty Shades of Grey",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "The Exorcist",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Brokeback Mountain",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Jaws",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Dirty Dancing",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "The Human Centipede",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Cast Away",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Alien",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Magic Mike",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "The Matrix",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Home Alone",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Snakes on a Plane",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Silence of the Lambs",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Eternal Sunshine of the Spotless Mind (hard)",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Everything Everywhere All at Once (hard)",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Inception (good luck)",
-   "category": "🎬 Filmy",
+   "category": "🎬 Movies",
    "level": "mild"
   },
   {
    "text": "Squid Game",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "Breaking Bad",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "Game of Thrones",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "Sex Education",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "The Walking Dead",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "Stranger Things",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "Naked Attraction",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "Love Island",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "Dark",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
    "text": "How to Sell Drugs Online (Fast)",
-   "category": "📺 Seriale",
+   "category": "📺 TV shows",
    "level": "mild"
   },
   {
@@ -1985,62 +1985,62 @@
   },
   {
    "text": "Monday",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Capitalism",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Nostalgia",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Bluetooth",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Wi-Fi password",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Existential crisis",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Inflation",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Déjà vu",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Passive aggression",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "The concept of time",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
    "text": "Gluten",
-   "category": "🤪 Nie do pokazania",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   },
   {
-   "text": "Steuererklärung",
-   "category": "🤪 Nie do pokazania",
+   "text": "Tax return",
+   "category": "🤪 Impossible to act",
    "level": "mild"
   }
  ],
@@ -2832,37 +2832,37 @@
   {
    "text": "Write a compliment to someone here that sounds like a threat.",
    "level": "mild",
-   "category": "🎯 O was"
+   "category": "🎯 About you"
   },
   {
    "text": "Who here would you trust the least with your phone, and why?",
    "level": "mild",
-   "category": "🎯 O was"
+   "category": "🎯 About you"
   },
   {
    "text": "Describe one person here as a dating profile. (guess who wrote it and who it's about)",
    "level": "mild",
-   "category": "🎯 O was"
+   "category": "🎯 About you"
   },
   {
    "text": "Write an anonymous message to someone in this room.",
    "level": "mild",
-   "category": "🎯 O was"
+   "category": "🎯 About you"
   },
   {
    "text": "What's the one thing nobody here has the courage to say out loud?",
    "level": "mild",
-   "category": "🎯 O was"
+   "category": "🎯 About you"
   },
   {
    "text": "Which two people here should have slept together long ago?",
    "level": "mild",
-   "category": "🎯 O was"
+   "category": "🎯 About you"
   },
   {
    "text": "What's the group's biggest lie?",
    "level": "mild",
-   "category": "🎯 O was"
+   "category": "🎯 About you"
   }
  ],
  "impostor": [
